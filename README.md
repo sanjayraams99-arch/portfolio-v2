@@ -32,38 +32,39 @@ Replace `public/resume.pdf` with a newer export (keep the same filename). Every
 
 ## Change the colours
 
-The site now uses a **midnight engineering** palette — deep navy, electric blue and cool cyan. Open
-`src/index.css` and edit the tokens at the very top:
+The site now uses a **Planet Purple** palette — deep plum, electric violet and hot pink. Open
+`src/planet.css` and edit the tokens at the very top (this file loads after `src/index.css`):
 
 ```css
---bg: #070b14;        /* page background */
---text: #f3f7ff;      /* main text */
---accent: #4f8cff;    /* electric blue — buttons, links, highlights */
---accent-2: #53d8e8;  /* cool cyan — secondary highlights */
---metal: #9aa5b8;     /* steel — ring and divider tones */
+--bg: #150a2e;        /* page background */
+--text: #faf5ff;      /* main text */
+--accent: #a855f7;    /* electric violet — buttons, links, highlights */
+--accent-2: #ec4899;  /* hot pink — secondary highlights */
+--metal: #c4b5fd;     /* lavender — ring and divider tones */
 ```
 
-## The "Metal Fury" animation
+## The purple hero
 
-Three small files drive it:
+The landing section is built in `src/components/Hero.jsx` and styled in
+`src/planet.css`. The large background word, focus dots and chips are all
+text/CSS/SVG — no product photos or image assets are needed. To change the
+headline or wordmark, edit `hero.display` and `hero.wordmark` in
+`src/content.js`.
 
-- `src/components/HeroFX.jsx` — the canvas layer in the hero: a spinning
-  segmented metal ring, lightning arcs and rising embers. Ring rotation and
-  ember speed respond to scroll position. It pauses when the hero leaves the
-  viewport, caps the pixel ratio at 2, and draws a single static frame when the
-  visitor prefers reduced motion.
-- `src/components/ScrollProgress.jsx` — the blue-to-cyan bar pinned to the
+Other motion on the page:
+
+- `src/components/ScrollProgress.jsx` — the violet-to-pink bar pinned to the
   top that fills as you scroll.
 - `src/components/Divider.jsx` — the lightning bolt that draws itself between
   sections as it comes into view.
 
-To tone the effect down, lower `EMBER_COUNT` in `HeroFX.jsx`, or remove
-`<HeroFX />` from `src/components/Hero.jsx`.
+The spinning rings and floating rotor in the hero are CSS animations that are
+disabled automatically when a visitor prefers reduced motion.
 
 ## Page transitions
 
 `src/components/PageTransition.jsx` turns every in-page link (nav, buttons,
-footer) into a curtain wipe: a dark navy panel sweeps up over the screen,
+footer) into a curtain wipe: a dark plum panel sweeps up over the screen,
 the page jumps to the section while it is covered, then the panel sweeps away.
 It takes about 0.84 s end to end.
 

@@ -43,10 +43,11 @@ Node 22+ is expected (Netlify pins 22 in `netlify.toml`).
 | File | Responsibility |
 |---|---|
 | `src/content.js` | **All site text.** Name, nav, hero, about, education, achievements, projects (including photo arrays), skills, certificates, contact, footer |
-| `src/index.css` | Design tokens at the top, then every component style. Single stylesheet by choice — it is ~1,900 lines and easy to grep |
+| `src/index.css` | Base design tokens and every component style (~1,900 lines); colours have been converted to the purple palette |
+| `src/planet.css` | Purple theme overrides plus the entire hero layout. Loaded after `index.css` so it wins |
 | `src/App.jsx` | Section order and component wiring |
-| `src/components/Hero.jsx` | Above-the-fold layout, mounts `HeroFX` |
-| `src/components/HeroFX.jsx` | Canvas animation: segmented ring, lightning, embers |
+| `src/components/Hero.jsx` | Purple landing hero: display headline, SVG rotor, focus dots, socials |
+| `src/components/HeroFX.jsx` | Legacy canvas effect, no longer mounted by the hero |
 | `src/components/Nav.jsx` | Sticky header, scroll state, mobile menu |
 | `src/components/Work.jsx` | Project cards, `normaliseImages()`, photo dot switcher |
 | `src/components/PageTransition.jsx` | Curtain wipe on in-page navigation |
@@ -61,9 +62,10 @@ Node 22+ is expected (Netlify pins 22 in `netlify.toml`).
 
 ## Design decisions (please keep these)
 
-1. **Theme: "Midnight Engineering"** — electric blue `#4f8cff`, deep blue
-   `#2864d8` for buttons, cool cyan `#53d8e8`, steel `#9aa5b8`, deep navy
-   `#070b14`. Tokens live at the top of `src/index.css`; change them there, never inline.
+1. **Theme: "Planet Purple"** — electric violet `#a855f7`, deep purple
+   `#7e22ce` for buttons, hot pink `#ec4899`, lavender `#c4b5fd`, deep plum
+   `#150a2e`. Tokens live at the top of `src/planet.css` (loaded after
+   `src/index.css`); change them there, never inline.
 2. **It must stay professional.** The animation is the seasoning, not the meal.
    No neon, no comic fonts, no bouncing. If a new effect competes with the
    résumé content for attention, drop it.
@@ -74,8 +76,8 @@ Node 22+ is expected (Netlify pins 22 in `netlify.toml`).
 5. **Accessibility is a hard requirement.** The bar is axe-core with zero
    violations, plus Lighthouse 100 for accessibility. Every interactive target
    is at least 24×24 px (photo dots are 26 px).
-6. **Reduced motion is always honoured.** `HeroFX` draws a single static frame;
-   `PageTransition` jumps instantly instead of wiping.
+6. **Reduced motion is always honoured.** The hero's CSS rings and rotor stop
+   animating; `PageTransition` jumps instantly instead of wiping.
 7. **Photos are always compressed** to max 1600 px, JPEG quality 82, mozjpeg,
    progressive. Originals were 3–5 MB each; the whole gallery is ~2.4 MB.
    Always apply EXIF rotation (`sharp().rotate()`), otherwise phone photos land

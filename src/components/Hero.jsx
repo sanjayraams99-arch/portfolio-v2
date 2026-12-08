@@ -1,80 +1,150 @@
-import { hero, site, stats } from '../content';
+import { hero, site } from '../content';
 import { useReveal } from '../useReveal';
-import HeroFX from './HeroFX';
+
+const focusItems = [
+  { label: 'Design', tone: 'planet-dot--cyan' },
+  { label: 'Analysis', tone: 'planet-dot--pink' },
+  { label: 'Build', tone: 'planet-dot--violet' },
+];
+
+function Arrow() {
+  return (
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+      <path
+        d="M2 8h11M9 4l4 4-4 4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 export default function Hero() {
   const ref = useReveal();
-  const isDownload = /\.pdf$/i.test(hero.secondaryCta.href);
 
   return (
-    <section className="hero" id="top">
-      <HeroFX />
-      <div className="hero__grid" aria-hidden="true" />
-      <p className="hero__watermark" aria-hidden="true">
-        龍牙
-      </p>
+    <section className="hero hero--planet" id="top">
+      <div className="planet-bg" aria-hidden="true" />
+      <div className="planet-grid" aria-hidden="true" />
+      <div className="planet-halo" aria-hidden="true" />
 
-      <div className="container hero__inner" ref={ref} data-reveal>
-        <p className="pill">
-          <span className="pill__dot" aria-hidden="true" />
-          {site.availability}
-          <span className="pill__tag">{site.badge}</span>
-        </p>
-
-        <h1 className="hero__title">
-          {hero.heading.map((line, i) => (
-            <span key={line} className={i === 1 ? 'hero__title-accent' : ''}>
-              {line}
-            </span>
-          ))}
-        </h1>
-
-        <p className="hero__kicker">{site.role}</p>
-        <p className="hero__body">{hero.body}</p>
-
-        <div className="hero__actions">
-          <a className="btn" href={hero.primaryCta.href}>
-            {hero.primaryCta.label}
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-              <path
-                d="M2 8h11M9 4l4 4-4 4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </a>
-          <a
-            className="btn btn--ghost"
-            href={hero.secondaryCta.href}
-            download={isDownload ? '' : undefined}
-          >
-            {isDownload ? (
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                <path
-                  d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            ) : null}
-            {hero.secondaryCta.label}
-          </a>
+      <div className="container hero__shell" ref={ref} data-reveal>
+        <div className="planet-tabs" aria-hidden="true">
+          <span className="planet-tab planet-tab--active">Projects</span>
+          <span className="planet-tab">Achievements</span>
         </div>
 
-        <dl className="stats">
-          {stats.map((stat) => (
-            <div className="stats__item" key={stat.label}>
-              <dt className="stats__value">{stat.value}</dt>
-              <dd className="stats__label">{stat.label}</dd>
+        <div className="planet-stage">
+          <div className="planet-copy">
+            <p className="planet-eyebrow">{site.availability}</p>
+            <h1 className="planet-headline">
+              {hero.display.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </h1>
+            <p className="planet-tagline">{hero.tagline}</p>
+            <p className="planet-ident">
+              {site.name} <span aria-hidden="true">·</span> {site.role}
+            </p>
+          </div>
+
+          <div className="planet-art" aria-hidden="true">
+            <span className="planet-word">{hero.wordmark}</span>
+            <span className="planet-ring planet-ring--outer" />
+            <span className="planet-ring planet-ring--inner" />
+
+            <svg className="planet-core" viewBox="0 0 400 400" role="presentation">
+              <defs>
+                <linearGradient id="planet-blade" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.96" />
+                  <stop offset="100%" stopColor="#ec4899" stopOpacity="0.6" />
+                </linearGradient>
+                <radialGradient id="planet-glow" cx="50%" cy="42%" r="60%">
+                  <stop offset="0%" stopColor="#ffffff" />
+                  <stop offset="60%" stopColor="#f5d0fe" />
+                  <stop offset="100%" stopColor="#a855f7" />
+                </radialGradient>
+                <path
+                  id="planet-blade-shape"
+                  d="M200 72 L236 150 L200 180 L164 150 Z"
+                  fill="url(#planet-blade)"
+                />
+              </defs>
+
+              <g className="planet-core__blades">
+                {Array.from({ length: 8 }, (_, i) => (
+                  <use key={i} href="#planet-blade-shape" transform={`rotate(${i * 45} 200 200)`} />
+                ))}
+              </g>
+
+              <circle cx="200" cy="200" r="54" fill="#2a0a4a" opacity="0.9" />
+              <circle cx="200" cy="200" r="42" fill="url(#planet-glow)" />
+              <circle cx="200" cy="200" r="16" fill="#150a2e" />
+              <circle cx="200" cy="200" r="6" fill="#ffffff" />
+              <circle
+                cx="200"
+                cy="200"
+                r="150"
+                fill="none"
+                stroke="rgba(255,255,255,0.38)"
+                strokeWidth="1"
+                strokeDasharray="4 9"
+              />
+            </svg>
+
+            <span className="planet-chip planet-chip--1">CAD</span>
+            <span className="planet-chip planet-chip--2">FEA</span>
+            <span className="planet-chip planet-chip--3">CAM</span>
+          </div>
+
+          <aside className="planet-panel">
+            <p className="planet-panel__label">Choose your focus</p>
+            <div className="planet-dots">
+              {focusItems.map((item) => (
+                <span key={item.label} className={`planet-dot ${item.tone}`} title={item.label} />
+              ))}
             </div>
-          ))}
-        </dl>
+            <p className="planet-panel__caption">{focusItems.map((item) => item.label).join(' · ')}</p>
+            <div className="planet-pills">
+              <span>CAD</span>
+              <span>CAM</span>
+              <span>CAE</span>
+            </div>
+          </aside>
+        </div>
+
+        <div className="planet-bottom">
+          <div className="planet-socials">
+            <a
+              href={site.links.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+            >
+              in
+            </a>
+            <a href={site.links.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+              gh
+            </a>
+            <a href={`mailto:${site.email}`} aria-label="Email">
+              @
+            </a>
+          </div>
+
+          <div className="planet-scroll">
+            <span aria-hidden="true" />
+            Scroll to explore
+            <span aria-hidden="true" />
+          </div>
+
+          <a className="planet-cta" href="#work">
+            See all projects
+            <Arrow />
+          </a>
+        </div>
       </div>
     </section>
   );

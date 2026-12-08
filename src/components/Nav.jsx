@@ -22,9 +22,9 @@ export default function Nav() {
       <div className="nav__inner">
         <a className="nav__brand" href="#top" onClick={() => setOpen(false)}>
           <span className="nav__mark" aria-hidden="true">
-            {site.name.charAt(0)}
+            {site.brand.charAt(0)}
           </span>
-          <span>{site.name}</span>
+          <span>{site.brand}</span>
         </a>
 
         <nav className="nav__links" aria-label="Main">
@@ -39,7 +39,17 @@ export default function Nav() {
             </a>
           ))}
           <a className="btn btn--sm" href="#contact">
-            Get in touch
+            Let&apos;s talk
+            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+              <path
+                d="M3 13 13 3m0 0H5m8 0v8"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </a>
         </nav>
 
@@ -65,7 +75,7 @@ export default function Nav() {
           </a>
         ))}
         <a className="btn" href="#contact" onClick={() => setOpen(false)}>
-          Get in touch
+          Let&apos;s talk ↗
         </a>
       </div>
     </header>

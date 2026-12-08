@@ -16,7 +16,9 @@ export const site = {
   email: 'sanjayraams99@gmail.com',
   phone: '+91 73057 89271',
   availability: 'Open to graduate roles & internships',
-  badge: 'Metal Fury',
+  badge: 'Purple Pulse',
+  // Wordmark shown in the navigation — change to 'planet' if you prefer
+  brand: 'sanjay',
 
   // Downloadable résumé (the PDF lives in the public folder)
   resume: '/resume.pdf',
@@ -30,6 +32,7 @@ export const site = {
 
   // --- Navigation -------------------------------------------------
   nav: [
+    { label: 'Home', href: '#top' },
     { label: 'About', href: '#about' },
     { label: 'Achievements', href: '#achievements' },
     { label: 'Projects', href: '#work' },
@@ -41,6 +44,11 @@ export const site = {
 export const hero = {
   eyebrow: 'Mechanical engineering student',
   heading: ['Designed in CAD.', 'Proven on the track.'],
+  // Big display headline and background word in the purple hero
+  display: ['FIND YOUR', 'GREATNESS'],
+  wordmark: 'SANJAY',
+  tagline:
+    'Built for speed and confidence. Every design is made with precision, validated with data, and ready for the real world.',
   body: 'Final-year mechanical engineering student with hands-on experience in product design, CAD/CAM/CAE, CNC machining and rapid prototyping — and a record of leading SAEINDIA teams to national awards.',
   primaryCta: { label: 'View projects', href: '#work' },
   secondaryCta: { label: 'Download résumé', href: '/resume.pdf' },
