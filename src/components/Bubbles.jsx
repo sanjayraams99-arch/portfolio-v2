@@ -13,7 +13,7 @@ export default function Bubbles({ onOpen = () => {}, active = null }) {
     <section className="bubbles" id="bubbles" aria-label="Explore sections">
       <div className="bubbles__intro">
         <p className="eyebrow">Explore</p>
-        <p className="bubbles__hint">Tap a bubble — everything stays on this page.</p>
+        <p className="bubbles__hint">Tap a bubble to explore — it opens right here.</p>
       </div>
 
       <div className="bubbles__stage">
@@ -35,10 +35,15 @@ export default function Bubbles({ onOpen = () => {}, active = null }) {
               }}
             >
               <span className="bubble__float">
+                <span className="bubble__gloss" aria-hidden="true" />
+                <span className="bubble__dot" aria-hidden="true" />
                 <span className="bubble__icon" aria-hidden="true">
                   {b.icon}
                 </span>
                 <span className="bubble__label">{label}</span>
+              </span>
+              <span className="bubble__tap" aria-hidden="true">
+                Tap to open ↗
               </span>
             </button>
           );
