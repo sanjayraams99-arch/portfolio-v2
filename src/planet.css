@@ -151,6 +151,7 @@ body {
    ============================================================ */
 /* The hero and the Explore bubbles live inside this one background. */
 .page-one {
+  display: none;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -162,6 +163,27 @@ body {
     #3b0d6b 72%,
     #1b0642 100%
   );
+}
+
+.page-one.is-active {
+  display: block;
+  animation: page-enter 0.5s var(--ease) both;
+}
+
+.page-one--explore.is-active {
+  display: flex;
+  align-items: center;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .hero--planet {

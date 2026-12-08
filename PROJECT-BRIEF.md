@@ -46,7 +46,7 @@ Node 22+ is expected (Netlify pins 22 in `netlify.toml`).
 | `src/index.css` | Base design tokens and every component style (~1,900 lines); colours have been converted to the purple palette |
 | `src/planet.css` | Purple theme overrides plus the entire hero layout. Loaded after `index.css` so it wins |
 | `src/bubbles.css` | Floating bubbles, panel overlay and 3D flip-card styles |
-| `src/App.jsx` | Owns the open-panel state and wires nav, hero and bubbles to it |
+| `src/App.jsx` | Owns the current page (`home`/`explore`) and the open-panel state |
 | `src/components/Hero.jsx` | Purple landing hero: display headline, SVG rotor, focus dots, socials |
 | `src/components/Bubbles.jsx` | Five small floating bubbles that open sections |
 | `src/components/BubblePanel.jsx` | Animated same-page overlay that renders a section's component |
@@ -54,9 +54,10 @@ Node 22+ is expected (Netlify pins 22 in `netlify.toml`).
 | `src/components/Work.jsx` | Flip cards: hover/tap reveals details and a photo switcher |
 | `src/components/HeroFX.jsx`, `PageTransition.jsx`, `ScrollProgress.jsx`, `Divider.jsx` | Legacy files, no longer mounted |
 
-**Navigation model:** there are no separate scrolling pages. Nav links, hero
-CTA and bubbles all call `navigate(id)` in `App.jsx`, which opens one panel at
-a time. Escape and backdrop click close it; body scroll is locked while open.
+**Navigation model:** two pages — Home (hero) and Explore (bubbles). `goPage()`
+in `App.jsx` switches between them with a CSS animation; only one `.page-one`
+wrapper is active. Bubbles open detail panels via `navigate(id)`. Escape and
+backdrop click close a panel; body scroll is locked while it is open.
 | `src/useReveal.js` | IntersectionObserver hook for scroll reveals |
 | `index.html` | Meta tags, JSON-LD Person schema, Google verification |
 | `netlify.toml` | Build config and cache/security headers |

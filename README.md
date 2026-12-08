@@ -51,14 +51,18 @@ text/CSS/SVG — no product photos or image assets are needed. To change the
 headline or wordmark, edit `hero.display` and `hero.wordmark` in
 `src/content.js`.
 
-## Floating bubbles (no scrolling between pages)
+## Two pages: Home and Explore
 
-Everything now opens on the same page. `src/components/Bubbles.jsx` renders
-five small floating bubbles below the hero. Tap one and
+`src/App.jsx` keeps a `page` state (`home` or `explore`). Only one page is
+displayed at a time, with a short fade/slide animation between them. The Home
+page is the hero; the Explore page holds the floating bubbles. Switch pages
+with the Home / Explore buttons in the nav, the "Back to home" button on
+Explore, or the hero's "See all projects" button (which also opens Projects).
+
+`src/components/Bubbles.jsx` renders five small floating bubbles. Tap one and
 `src/components/BubblePanel.jsx` opens that section in an animated overlay —
-scale/fade in, blurred backdrop, and Escape or backdrop click to close. The nav
-buttons and "See all projects" open the same panels. No section links scroll
-the page any more.
+scale/fade in, blurred backdrop, and Escape or backdrop click to close. Both
+pages share the same purple background.
 
 ## Contact / email
 

@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 import { site } from '../content';
 
-export default function Nav({ onNavigate = () => {}, active = null }) {
+export default function Nav({ page, onPage = () => {} }) {
   const [open, setOpen] = useState(false);
 
-  // Close the mobile menu on Escape
   useEffect(() => {
     if (!open) return;
     const onKey = (e) => e.key === 'Escape' && setOpen(false);
@@ -12,9 +11,9 @@ export default function Nav({ onNavigate = () => {}, active = null }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  function go(id) {
+  function go(next, panel = null) {
     setOpen(false);
-    onNavigate(id);
+    onPage(next, panel);
   }
 
   return (
@@ -25,7 +24,7 @@ export default function Nav({ onNavigate = () => {}, active = null }) {
           href="#top"
           onClick={(e) => {
             e.preventDefault();
-            go(null);
+            go('home');
           }}
         >
           <span className="nav__mark" aria-hidden="true">
@@ -35,23 +34,23 @@ export default function Nav({ onNavigate = () => {}, active = null }) {
         </a>
 
         <nav className="nav__links" aria-label="Main">
-          {site.nav
-            .filter((item) => item.href !== '#top')
-            .map((item) => {
-              const id = item.href.replace('#', '');
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  className="nav__link"
-                  aria-current={active === id ? 'true' : undefined}
-                  onClick={() => go(id)}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          <button className="btn btn--sm" type="button" onClick={() => go('contact')}>
+          <button
+            type="button"
+            className="nav__link"
+            aria-current={page === 'home' ? 'page' : undefined}
+            onClick={() => go('home')}
+          >
+            Home
+          </button>
+          <button
+            type="button"
+            className="nav__link"
+            aria-current={page === 'explore' ? 'page' : undefined}
+            onClick={() => go('explore')}
+          >
+            Explore
+          </button>
+          <button className="btn btn--sm" type="button" onClick={() => go('explore', 'contact')}>
             Let&apos;s talk
             <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
               <path
@@ -82,17 +81,13 @@ export default function Nav({ onNavigate = () => {}, active = null }) {
       </div>
 
       <div className="nav__mobile" id="mobile-menu" hidden={!open}>
-        {site.nav
-          .filter((item) => item.href !== '#top')
-          .map((item) => {
-            const id = item.href.replace('#', '');
-            return (
-              <button key={id} type="button" onClick={() => go(id)}>
-                {item.label}
-              </button>
-            );
-          })}
-        <button className="btn" type="button" onClick={() => go('contact')}>
+        <button type="button" onClick={() => go('home')}>
+          Home
+        </button>
+        <button type="button" onClick={() => go('explore')}>
+          Explore
+        </button>
+        <button className="btn" type="button" onClick={() => go('explore', 'contact')}>
           Let&apos;s talk ↗
         </button>
       </div>

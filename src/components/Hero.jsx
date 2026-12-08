@@ -31,7 +31,7 @@ function Arrow() {
   );
 }
 
-export default function Hero({ onNavigate = () => {} }) {
+export default function Hero({ onPage = () => {} }) {
   const ref = useReveal();
 
   return (
@@ -152,10 +152,10 @@ export default function Hero({ onNavigate = () => {} }) {
 
           <a
             className="planet-cta"
-            href="#work"
+            href="#explore"
             onClick={(e) => {
               e.preventDefault();
-              onNavigate('work');
+              onPage('explore', 'work');
             }}
           >
             See all projects
