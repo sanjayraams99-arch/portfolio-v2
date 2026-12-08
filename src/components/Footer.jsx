@@ -1,17 +1,25 @@
 import { footer, site } from '../content';
 
 const socials = [
-  { key: 'github', label: 'GitHub' },
-  { key: 'linkedin', label: 'LinkedIn' },
-  { key: 'twitter', label: 'X' },
+  { key: 'github', label: 'GitHub', icon: 'github-icon', viewBox: '0 0 19 19' },
+  { key: 'linkedin', label: 'LinkedIn', icon: 'linkedin-icon' },
 ].filter((s) => site.links[s.key]);
+
+function Icon({ name, viewBox = '0 0 24 24' }) {
+  return (
+    <svg viewBox={viewBox} width="16" height="16" aria-hidden="true">
+      <use href={`/icons.svg#${name}`} />
+    </svg>
+  );
+}
 
 const YEAR = new Date().getFullYear();
 
 export default function Footer() {
   return (
     <footer className="footer">
-      <div className="container footer__inner">        <div className="footer__brand">
+      <div className="container footer__inner">
+        <div className="footer__brand">
           <span className="nav__mark" aria-hidden="true">
             {site.brand.charAt(0)}
           </span>
@@ -25,12 +33,16 @@ export default function Footer() {
           {socials.map((s) => (
             <li key={s.key}>
               <a href={site.links[s.key]} target="_blank" rel="noreferrer noopener">
+                <Icon name={s.icon} viewBox={s.viewBox} />
                 {s.label}
               </a>
             </li>
           ))}
           <li>
-            <a href={`mailto:${site.email}`}>Email</a>
+            <a href={`mailto:${site.email}`}>
+              <Icon name="mail-icon" />
+              Email
+            </a>
           </li>
           <li>
             <a href={site.resume} download>

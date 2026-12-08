@@ -496,3 +496,23 @@
     transition-duration: 0.01ms;
   }
 }
+
+/* ---------- Social logo icons ---------- */
+.planet-socials svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.footer__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.footer__links svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}

@@ -7,6 +7,14 @@ const focusItems = [
   { label: 'Build', tone: 'planet-dot--violet' },
 ];
 
+function Icon({ name, viewBox = '0 0 24 24' }) {
+  return (
+    <svg viewBox={viewBox} width="18" height="18" aria-hidden="true">
+      <use href={`/icons.svg#${name}`} />
+    </svg>
+  );
+}
+
 function Arrow() {
   return (
     <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
@@ -120,13 +128,13 @@ export default function Hero({ onNavigate = () => {} }) {
               rel="noreferrer"
               aria-label="LinkedIn"
             >
-              in
+              <Icon name="linkedin-icon" />
             </a>
             <a href={site.links.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-              gh
+              <Icon name="github-icon" viewBox="0 0 19 19" />
             </a>
             <a href={`mailto:${site.email}`} aria-label="Email">
-              @
+              <Icon name="mail-icon" />
             </a>
           </div>
 
