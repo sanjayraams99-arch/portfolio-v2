@@ -233,8 +233,10 @@ export const contact = {
   eyebrow: 'Contact',
   heading: 'Let’s build something.',
   body: 'Open to graduate roles, internships and design projects. Tell me what you’re working on and I’ll get back to you quickly.',
-  formNote:
-    'This form opens your email app with the message ready to send. To collect messages without an email client, connect a free service like Formspree.',
+  // Messages are delivered here by the form service. Replace this URL with a
+  // Formspree endpoint (https://formspree.io/f/XXXX) if you switch provider.
+  formEndpoint: 'https://formsubmit.co/ajax/sanjayraams99@gmail.com',
+  formNote: 'Your message is sent straight to my inbox — no email app needed.',
 };
 
 export const footer = {

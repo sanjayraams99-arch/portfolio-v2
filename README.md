@@ -60,6 +60,15 @@ scale/fade in, blurred backdrop, and Escape or backdrop click to close. The nav
 buttons and "See all projects" open the same panels. No section links scroll
 the page any more.
 
+## Contact / email
+
+Your address is `site.email` in `src/content.js`. Email buttons open a Gmail
+compose window (`src/mail.js`), so visitors don't need a mail app installed.
+The contact form POSTs to `contact.formEndpoint` in `src/content.js`, currently
+Formsubmit.co, which forwards messages to that Gmail address. On the first
+submission, open the confirmation email from Formsubmit and activate it. To use
+Formspree instead, just replace the endpoint URL.
+
 ## Project cards
 
 Each card in `src/components/Work.jsx` flips in 3D on hover or tap. The back

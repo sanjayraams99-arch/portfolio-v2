@@ -516,3 +516,24 @@
   height: 16px;
   flex: 0 0 auto;
 }
+
+/* ---------- Contact form delivery ---------- */
+.form__honey {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.form__note--error a {
+  color: var(--accent-2);
+  text-decoration: underline;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}

@@ -1,4 +1,5 @@
 import { footer, site } from '../content';
+import { gmailLink } from '../mail';
 
 const socials = [
   { key: 'github', label: 'GitHub', icon: 'github-icon', viewBox: '0 0 19 19' },
@@ -39,7 +40,7 @@ export default function Footer() {
             </li>
           ))}
           <li>
-            <a href={`mailto:${site.email}`}>
+            <a href={gmailLink(site.email)} target="_blank" rel="noreferrer">
               <Icon name="mail-icon" />
               Email
             </a>

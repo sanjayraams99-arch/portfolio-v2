@@ -1,29 +1,49 @@
 import { useState } from 'react';
 import { contact, site } from '../content';
 import { useReveal } from '../useReveal';
+import { gmailCompose, gmailLink } from '../mail';
 
 export default function Contact() {
   const ref = useReveal();
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState('idle');
 
-  /**
-   * Opens the visitor's email app with the message pre-filled.
-   * To receive messages without an email client, replace this handler
-   * with a POST to a service like Formspree (https://formspree.io).
-   */
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const data = new FormData(form);
     const name = String(data.get('name') || '').trim();
     const email = String(data.get('email') || '').trim();
     const message = String(data.get('message') || '').trim();
 
-    const subject = encodeURIComponent(`New project enquiry from ${name}`);
-    const body = encodeURIComponent(`${message}\n\n— ${name}\n${email}`);
+    // Hidden spam trap — real visitors never fill this in.
+    if (String(data.get('_honey') || '').trim()) {
+      setStatus('sent');
+      return;
+    }
 
-    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
-    setSent(true);
+    setStatus('sending');
+    try {
+      const response = await fetch(contact.formEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _subject: `New project enquiry from ${name}`,
+          _replyto: email,
+        }),
+      });
+      if (!response.ok) throw new Error('Delivery failed');
+      form.reset();
+      setStatus('sent');
+    } catch {
+      setStatus('error');
+    }
   }
+
+  const subject = 'New project enquiry';
+  const fallback = gmailCompose(site.email, subject);
 
   return (
     <section className="section" id="contact">
@@ -33,7 +53,7 @@ export default function Contact() {
           <h2 className="section__title">{contact.heading}</h2>
           <p className="section__lead">{contact.body}</p>
 
-          <a className="contact__mail" href={`mailto:${site.email}`}>
+          <a className="contact__mail" href={gmailLink(site.email)} target="_blank" rel="noreferrer">
             {site.email}
           </a>
           <p className="contact__phone">
@@ -42,6 +62,15 @@ export default function Contact() {
         </div>
 
         <form className="form" onSubmit={handleSubmit}>
+          <input
+            className="form__honey"
+            type="text"
+            name="_honey"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
+
           <label className="field">
             <span>Your name</span>
             <input name="name" type="text" autoComplete="name" required placeholder="Jamie Chen" />
@@ -68,14 +97,21 @@ export default function Contact() {
             />
           </label>
 
-          <button className="btn btn--block" type="submit">
-            Send message
+          <button className="btn btn--block" type="submit" disabled={status === 'sending'}>
+            {status === 'sending' ? 'Sending…' : 'Send message'}
           </button>
 
-          {sent ? (
+          {status === 'sent' ? (
             <p className="form__note form__note--ok" role="status">
-              Your email app should be open with the message ready. If nothing happened, email
-              me directly at {site.email}.
+              Thanks — your message is on its way to {site.email}.
+            </p>
+          ) : status === 'error' ? (
+            <p className="form__note form__note--error" role="alert">
+              Delivery failed. You can still{' '}
+              <a href={fallback} target="_blank" rel="noreferrer">
+                email me through Gmail
+              </a>
+              .
             </p>
           ) : (
             <p className="form__note">{contact.formNote}</p>

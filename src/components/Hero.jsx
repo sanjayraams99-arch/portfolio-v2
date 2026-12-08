@@ -1,5 +1,6 @@
 import { hero, site } from '../content';
 import { useReveal } from '../useReveal';
+import { gmailLink } from '../mail';
 
 const focusItems = [
   { label: 'Design', tone: 'planet-dot--cyan' },
@@ -133,7 +134,12 @@ export default function Hero({ onNavigate = () => {} }) {
             <a href={site.links.github} target="_blank" rel="noreferrer" aria-label="GitHub">
               <Icon name="github-icon" viewBox="0 0 19 19" />
             </a>
-            <a href={`mailto:${site.email}`} aria-label="Email">
+            <a
+              href={gmailLink(site.email)}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Email"
+            >
               <Icon name="mail-icon" />
             </a>
           </div>
