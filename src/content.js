@@ -11,7 +11,7 @@
 export const site = {
   // --- Identity ---------------------------------------------------
   name: 'Sanjay Raam C',
-  role: 'Mechanical Engineer · Product Design & CAD/CAM/CAE',
+  role: 'Mechanical Engineer · Engineering Design & Digital Development',
   location: 'Thiruvallur, Tamil Nadu, India',
   email: 'sanjayraams99@gmail.com',
   phone: '+91 73057 89271',
@@ -49,7 +49,7 @@ export const hero = {
   wordmark: 'SANJAY',
   tagline:
     'Built for speed and confidence. Every design is made with precision, validated with data, and ready for the real world.',
-  body: 'Final-year mechanical engineering student with hands-on experience in product design, CAD/CAM/CAE, CNC machining and rapid prototyping — and a record of leading SAEINDIA teams to national awards.',
+  body: 'Final-year mechanical engineering student with hands-on experience in engineering design and digital development, CNC machining and rapid prototyping — and a record of leading SAEINDIA teams to national awards.',
   primaryCta: { label: 'View projects', href: '#work' },
   secondaryCta: { label: 'Download résumé', href: '/resume.pdf' },
 };
@@ -69,7 +69,7 @@ export const about = {
     'Most of that experience comes from Team Yantramanav, which I led through the BAJA SAEINDIA 2026 all-terrain vehicle competition. The same approach carried into two aircraft projects and a medical delivery drone now backed by government funding. I’m analytical, hands-on, and most useful when a design has to actually get built.',
   ],
   highlights: [
-    'CAD / CAM / CAE product design, from concept to drawing',
+    'Engineering design & digital development, from concept to drawing',
     'FEA and CFD validation before a part is cut',
     'CNC / VMC machining, CO₂ laser cutting, rapid prototyping',
     'Team leadership in national SAEINDIA competitions',
