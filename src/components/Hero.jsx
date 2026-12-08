@@ -27,10 +27,6 @@ export default function Hero({ onNavigate = () => {} }) {
 
   return (
     <section className="hero hero--planet" id="top">
-      <div className="planet-bg" aria-hidden="true" />
-      <div className="planet-grid" aria-hidden="true" />
-      <div className="planet-halo" aria-hidden="true" />
-
       <div className="container hero__shell" ref={ref} data-reveal>
         <div className="planet-tabs" aria-hidden="true">
           <span className="planet-tab planet-tab--active">Projects</span>

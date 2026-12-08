@@ -149,11 +149,12 @@ body {
 /* ============================================================
    Hero — bold purple "planet" landing layout
    ============================================================ */
-.hero--planet {
+/* The hero and the Explore bubbles live inside this one background. */
+.page-one {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   min-height: 100svh;
-  display: flex;
-  align-items: center;
-  padding: 118px 0 42px;
   background: radial-gradient(
     ellipse 72% 62% at 50% 42%,
     #9333ea 0%,
@@ -161,6 +162,15 @@ body {
     #3b0d6b 72%,
     #1b0642 100%
   );
+}
+
+.hero--planet {
+  position: relative;
+  min-height: auto;
+  display: flex;
+  align-items: center;
+  padding: 118px 0 12px;
+  background: transparent;
 }
 
 .planet-bg {

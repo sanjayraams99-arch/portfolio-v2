@@ -36,13 +36,12 @@
    ============================================================ */
 .bubbles {
   position: relative;
-  padding: 56px 0 72px;
-  overflow: hidden;
-  background: linear-gradient(180deg, #1b0642, #150a2e 70%);
+  z-index: 1;
+  padding: 8px 0 64px;
 }
 
 .bubbles__intro {
-  margin-bottom: 28px;
+  margin-bottom: 18px;
   text-align: center;
 }
 

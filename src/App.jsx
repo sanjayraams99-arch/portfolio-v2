@@ -24,8 +24,15 @@ export default function App() {
       <Nav onNavigate={navigate} active={open} />
 
       <main id="main">
-        <Hero onNavigate={navigate} />
-        <Bubbles onOpen={navigate} active={open} />
+        {/* Hero and Explore share one continuous background and one page. */}
+        <div className="page-one">
+          <div className="planet-bg" aria-hidden="true" />
+          <div className="planet-grid" aria-hidden="true" />
+          <div className="planet-halo" aria-hidden="true" />
+
+          <Hero onNavigate={navigate} />
+          <Bubbles onOpen={navigate} active={open} />
+        </div>
       </main>
 
       <BubblePanel
