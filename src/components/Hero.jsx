@@ -22,7 +22,7 @@ function Arrow() {
   );
 }
 
-export default function Hero() {
+export default function Hero({ onNavigate = () => {} }) {
   const ref = useReveal();
 
   return (
@@ -140,7 +140,14 @@ export default function Hero() {
             <span aria-hidden="true" />
           </div>
 
-          <a className="planet-cta" href="#work">
+          <a
+            className="planet-cta"
+            href="#work"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('work');
+            }}
+          >
             See all projects
             <Arrow />
           </a>

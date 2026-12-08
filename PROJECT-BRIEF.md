@@ -45,14 +45,18 @@ Node 22+ is expected (Netlify pins 22 in `netlify.toml`).
 | `src/content.js` | **All site text.** Name, nav, hero, about, education, achievements, projects (including photo arrays), skills, certificates, contact, footer |
 | `src/index.css` | Base design tokens and every component style (~1,900 lines); colours have been converted to the purple palette |
 | `src/planet.css` | Purple theme overrides plus the entire hero layout. Loaded after `index.css` so it wins |
-| `src/App.jsx` | Section order and component wiring |
+| `src/bubbles.css` | Floating bubbles, panel overlay and 3D flip-card styles |
+| `src/App.jsx` | Owns the open-panel state and wires nav, hero and bubbles to it |
 | `src/components/Hero.jsx` | Purple landing hero: display headline, SVG rotor, focus dots, socials |
-| `src/components/HeroFX.jsx` | Legacy canvas effect, no longer mounted by the hero |
-| `src/components/Nav.jsx` | Sticky header, scroll state, mobile menu |
-| `src/components/Work.jsx` | Project cards, `normaliseImages()`, photo dot switcher |
-| `src/components/PageTransition.jsx` | Curtain wipe on in-page navigation |
-| `src/components/ScrollProgress.jsx` | Top progress bar |
-| `src/components/Divider.jsx` | Lightning rule between sections |
+| `src/components/Bubbles.jsx` | Five small floating bubbles that open sections |
+| `src/components/BubblePanel.jsx` | Animated same-page overlay that renders a section's component |
+| `src/components/Nav.jsx` | Sticky header whose links open panels instead of scrolling |
+| `src/components/Work.jsx` | Flip cards: hover/tap reveals details and a photo switcher |
+| `src/components/HeroFX.jsx`, `PageTransition.jsx`, `ScrollProgress.jsx`, `Divider.jsx` | Legacy files, no longer mounted |
+
+**Navigation model:** there are no separate scrolling pages. Nav links, hero
+CTA and bubbles all call `navigate(id)` in `App.jsx`, which opens one panel at
+a time. Escape and backdrop click close it; body scroll is locked while open.
 | `src/useReveal.js` | IntersectionObserver hook for scroll reveals |
 | `index.html` | Meta tags, JSON-LD Person schema, Google verification |
 | `netlify.toml` | Build config and cache/security headers |
@@ -76,8 +80,8 @@ Node 22+ is expected (Netlify pins 22 in `netlify.toml`).
 5. **Accessibility is a hard requirement.** The bar is axe-core with zero
    violations, plus Lighthouse 100 for accessibility. Every interactive target
    is at least 24×24 px (photo dots are 26 px).
-6. **Reduced motion is always honoured.** The hero's CSS rings and rotor stop
-   animating; `PageTransition` jumps instantly instead of wiping.
+6. **Reduced motion is always honoured.** The hero rings, floating bubbles and
+   card flips either stop animating or shorten their transitions.
 7. **Photos are always compressed** to max 1600 px, JPEG quality 82, mozjpeg,
    progressive. Originals were 3–5 MB each; the whole gallery is ~2.4 MB.
    Always apply EXIF rotation (`sharp().rotate()`), otherwise phone photos land
@@ -106,8 +110,8 @@ Node 22+ is expected (Netlify pins 22 in `netlify.toml`).
 - **The share card is generated, not drawn by hand.** It was rendered from HTML
   with the same tokens. If the name or colour scheme changes, regenerate it
   rather than editing the JPEG.
-- **Curtain timing is duplicated** in `PageTransition.jsx` (`COVER_MS`,
-  `HOLD_MS`, `LEAVE_MS`) and in the CSS `transition` durations. Change both.
+- **Panel transitions are CSS-only** (`bubbles.css`). When changing the open
+  duration, keep the `lastOpen` fallback sensible in `BubblePanel.jsx`.
 
 ---
 

@@ -1,34 +1,38 @@
+import { useState } from 'react';
 import Nav from './components/Nav';
-import ScrollProgress from './components/ScrollProgress';
-import PageTransition from './components/PageTransition';
-import Divider from './components/Divider';
 import Hero from './components/Hero';
-import About from './components/About';
-import Achievements from './components/Achievements';
-import Work from './components/Work';
-import Skills from './components/Skills';
-import Contact from './components/Contact';
+import Bubbles from './components/Bubbles';
+import BubblePanel from './components/BubblePanel';
 import Footer from './components/Footer';
 
 export default function App() {
+  const [open, setOpen] = useState(null);
+  // Keep the last opened panel so its content can animate out on close.
+  const [lastOpen, setLastOpen] = useState(null);
+
+  function navigate(id) {
+    if (id) setLastOpen(id);
+    setOpen(id);
+  }
+
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <ScrollProgress />
-      <PageTransition />
-      <Nav />
+
+      <Nav onNavigate={navigate} active={open} />
+
       <main id="main">
-        <Hero />
-        <Divider />
-        <About />
-        <Achievements />
-        <Work />
-        <Divider flip />
-        <Skills />
-        <Contact />
+        <Hero onNavigate={navigate} />
+        <Bubbles onOpen={navigate} active={open} />
       </main>
+
+      <BubblePanel
+        id={open}
+        lastId={lastOpen}
+        onClose={() => setOpen(null)}
+      />
       <Footer />
     </>
   );

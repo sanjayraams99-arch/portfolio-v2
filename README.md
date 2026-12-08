@@ -51,29 +51,25 @@ text/CSS/SVG — no product photos or image assets are needed. To change the
 headline or wordmark, edit `hero.display` and `hero.wordmark` in
 `src/content.js`.
 
-Other motion on the page:
+## Floating bubbles (no scrolling between pages)
 
-- `src/components/ScrollProgress.jsx` — the violet-to-pink bar pinned to the
-  top that fills as you scroll.
-- `src/components/Divider.jsx` — the lightning bolt that draws itself between
-  sections as it comes into view.
+Everything now opens on the same page. `src/components/Bubbles.jsx` renders
+five small floating bubbles below the hero. Tap one and
+`src/components/BubblePanel.jsx` opens that section in an animated overlay —
+scale/fade in, blurred backdrop, and Escape or backdrop click to close. The nav
+buttons and "See all projects" open the same panels. No section links scroll
+the page any more.
+
+## Project cards
+
+Each card in `src/components/Work.jsx` flips in 3D on hover or tap. The back
+shows the full description, tags and a photo strip — tap a thumbnail to swap
+the image. Keyboard users can focus a card and press Enter or Space. The flip
+and image effects are styled in `src/bubbles.css`, and are disabled for reduced
+motion.
 
 The spinning rings and floating rotor in the hero are CSS animations that are
 disabled automatically when a visitor prefers reduced motion.
-
-## Page transitions
-
-`src/components/PageTransition.jsx` turns every in-page link (nav, buttons,
-footer) into a curtain wipe: a dark plum panel sweeps up over the screen,
-the page jumps to the section while it is covered, then the panel sweeps away.
-It takes about 0.84 s end to end.
-
-It is deliberately skipped for the skip-link, external links, the résumé
-download, and anyone using "reduce motion" — those jump instantly instead.
-Clicks made mid-wipe are queued rather than dropped. To change the speed, edit
-`COVER_MS`, `HOLD_MS` and `LEAVE_MS` at the top of that file (keep the CSS
-`transition` durations in `index.css` in sync), or delete the component from
-`src/App.jsx` to remove the effect entirely.
 
 ## Add project images
 

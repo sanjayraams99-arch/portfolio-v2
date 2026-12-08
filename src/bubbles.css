@@ -1,0 +1,499 @@
+/* ============================================================
+   Floating bubbles + interactive project cards
+   Loaded after planet.css so these values take precedence.
+   ============================================================ */
+
+/* Nav links are buttons now (they open bubbles, not scroll to sections) */
+.nav__link {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.nav__mobile button {
+  display: block;
+  width: 100%;
+  padding: 12px 4px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: transparent;
+  color: var(--muted-strong);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav__mobile .btn {
+  margin-top: 12px;
+  border-bottom: 0;
+  text-align: center;
+  color: #4c1d95;
+}
+
+/* ============================================================
+   Floating bubble dock
+   ============================================================ */
+.bubbles {
+  position: relative;
+  padding: 56px 0 72px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1b0642, #150a2e 70%);
+}
+
+.bubbles__intro {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.bubbles__hint {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.bubbles__stage {
+  position: relative;
+  height: 330px;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.bubble {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  translate: -50% -50%;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.bubble__float {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 25%,
+    rgba(255, 255, 255, 0.5),
+    rgba(236, 72, 153, 0.36) 34%,
+    rgba(124, 58, 237, 0.72) 68%,
+    rgba(76, 29, 149, 0.92)
+  );
+  box-shadow:
+    0 12px 34px -8px rgba(0, 0, 0, 0.5),
+    inset 0 2px 12px rgba(255, 255, 255, 0.35),
+    0 0 30px rgba(236, 72, 153, 0.22);
+  backdrop-filter: blur(8px);
+  animation: bubble-float 6s ease-in-out infinite;
+  animation-delay: var(--delay);
+  transition: scale 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.bubble:hover .bubble__float,
+.bubble:focus-visible .bubble__float,
+.bubble[data-active='true'] .bubble__float {
+  scale: 1.16;
+  box-shadow:
+    0 18px 46px -8px rgba(0, 0, 0, 0.55),
+    0 0 44px rgba(236, 72, 153, 0.55),
+    inset 0 2px 14px rgba(255, 255, 255, 0.5);
+}
+
+.bubble__icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.bubble__label {
+  margin-top: 3px;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@keyframes bubble-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+/* ============================================================
+   Bubble detail panel (same page, animated overlay)
+   ============================================================ */
+.bubble-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 32px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.32s var(--ease), visibility 0.32s;
+}
+
+.bubble-panel[data-open='true'] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.bubble-panel__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(12, 4, 30, 0.72);
+  backdrop-filter: blur(12px);
+  cursor: default;
+}
+
+.bubble-panel__card {
+  position: relative;
+  width: min(1080px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 82% 0%, rgba(168, 85, 247, 0.3), transparent 45%),
+    linear-gradient(160deg, #2a0a4a, #150a2e);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(34px) scale(0.94);
+  transition: transform 0.38s var(--ease), opacity 0.38s var(--ease);
+}
+
+.bubble-panel[data-open='true'] .bubble-panel__card {
+  opacity: 1;
+  transform: none;
+}
+
+.bubble-panel__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.18s var(--ease), transform 0.18s var(--ease);
+}
+
+.bubble-panel__close:hover {
+  transform: rotate(90deg);
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.bubble-panel__eyebrow {
+  margin-bottom: 16px;
+}
+
+/* Keep the reused sections compact inside the panel */
+.bubble-panel [data-reveal] {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+.bubble-panel .container[data-reveal] {
+  transform: none !important;
+}
+
+.bubble-panel .section,
+.bubble-panel .section--flush {
+  padding: 0 !important;
+  background: none !important;
+}
+
+.bubble-panel .container {
+  max-width: 100%;
+  padding: 0;
+}
+
+.bubble-panel .section__grid {
+  grid-template-columns: 1fr !important;
+  gap: 28px;
+}
+
+.bubble-panel .section__head {
+  margin-bottom: 24px;
+}
+
+.bubble-panel .section__title {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+}
+
+.bubble-panel .cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ============================================================
+   Flip cards: hover / tap to reveal info + photos
+   ============================================================ */
+.card--flip {
+  position: relative;
+  display: block;
+  height: 440px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  perspective: 1400px;
+  overflow: visible;
+}
+
+.card__flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card--flip:hover .card__flipper,
+.card--flip:focus-visible .card__flipper,
+.card--flip.is-open .card__flipper {
+  transform: rotateY(180deg);
+}
+
+.card__face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card__face--front {
+  background: #1c0b3d;
+}
+
+.card__face--back {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding: 22px;
+  transform: rotateY(180deg);
+  background: linear-gradient(155deg, #3b0d6b, #1b0642);
+}
+
+.card--flip .card__media {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border-bottom: 0;
+}
+
+.card__media,
+.card__media img {
+  width: 100%;
+  height: 100%;
+}
+
+.card__media img {
+  object-fit: cover;
+  transition: transform 0.9s var(--ease), filter 0.5s var(--ease);
+}
+
+.card--flip:hover .card__media img,
+.card--flip.is-open .card__media img {
+  transform: scale(1.12);
+  filter: saturate(1.25);
+}
+
+.card__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(21, 10, 46, 0) 32%, rgba(21, 10, 46, 0.94));
+  pointer-events: none;
+}
+
+.card__front-copy {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 22px;
+}
+
+.card__meta,
+.card__back-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #f5d0fe;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.card__title {
+  margin-top: 8px;
+  font-family: var(--display);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.card__tap {
+  margin-top: 10px;
+  color: #f0abfc;
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.85;
+  transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+
+.card--flip:hover .card__tap,
+.card--flip.is-open .card__tap {
+  transform: translateX(5px);
+  opacity: 1;
+}
+
+.card__back-top {
+  color: #d8b4fe;
+}
+
+.card__back-title {
+  font-family: var(--display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.card__text {
+  color: rgba(250, 245, 255, 0.82);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.card__gallery {
+  margin-top: auto;
+}
+
+.card__gallery-main {
+  width: 100%;
+  height: 118px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+}
+
+.card__thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.card__thumb {
+  width: 46px;
+  height: 38px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.card__thumb:hover {
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+.card__thumb.is-active {
+  border-color: #ec4899;
+  opacity: 1;
+}
+
+.card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card__noimg {
+  padding: 16px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 1120px) {
+  .bubble-panel .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .bubbles__stage {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+    height: auto;
+  }
+
+  .bubble {
+    position: relative;
+    left: auto;
+    top: auto;
+    translate: none;
+  }
+
+  .card--flip {
+    height: 460px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble__float {
+    animation: none;
+  }
+
+  .card__flipper,
+  .card__media img,
+  .bubble-panel__card {
+    transition-duration: 0.01ms;
+  }
+}

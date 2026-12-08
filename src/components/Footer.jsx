@@ -13,7 +13,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer__inner">        <div className="footer__brand">
           <span className="nav__mark" aria-hidden="true">
-            {site.name.charAt(0)}
+            {site.brand.charAt(0)}
           </span>
           <div>
             <p className="footer__name">{site.name}</p>
