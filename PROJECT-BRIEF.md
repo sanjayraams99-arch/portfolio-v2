@@ -61,14 +61,14 @@ Node 22+ is expected (Netlify pins 22 in `netlify.toml`).
 
 ## Design decisions (please keep these)
 
-1. **Theme: "Metal Fury"** — crimson `#e5382f`, deep crimson `#c9291f` for
-   buttons, gold `#f3b13c`, steel `#9aa5b8`, near-black `#08080b`. Tokens live
-   at the top of `src/index.css`; change them there, never inline.
+1. **Theme: "Midnight Engineering"** — electric blue `#4f8cff`, deep blue
+   `#2864d8` for buttons, cool cyan `#53d8e8`, steel `#9aa5b8`, deep navy
+   `#070b14`. Tokens live at the top of `src/index.css`; change them there, never inline.
 2. **It must stay professional.** The animation is the seasoning, not the meal.
    No neon, no comic fonts, no bouncing. If a new effect competes with the
    résumé content for attention, drop it.
-3. **Text stays readable.** Button text on crimson was darkened to hit a 5.5:1
-   contrast ratio deliberately. Do not lighten it back.
+3. **Text stays readable.** Button text contrast must remain at least 4.5:1 (and aim for 5.5:1)
+   contrast ratio. Do not weaken it.
 4. **Reveals animate transform and blur, never opacity.** Fading text to 40%
    opacity mid-animation made contrast audits fail. Keep it that way.
 5. **Accessibility is a hard requirement.** The bar is axe-core with zero

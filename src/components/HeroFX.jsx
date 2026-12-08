@@ -87,7 +87,7 @@ export default function HeroFX() {
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(-angle * 0.6);
-      ctx.strokeStyle = 'rgba(243, 177, 60, 0.55)';
+      ctx.strokeStyle = 'rgba(83, 216, 232, 0.55)';
       ctx.lineWidth = 1;
       for (let i = 0; i < count; i++) {
         const a = (i / count) * Math.PI * 2;
@@ -136,7 +136,7 @@ export default function HeroFX() {
         ctx.globalAlpha = bolt.life * 0.85;
         ctx.strokeStyle = 'rgba(255, 214, 150, 0.9)';
         ctx.lineWidth = 1.6;
-        ctx.shadowColor = 'rgba(243, 177, 60, 0.9)';
+        ctx.shadowColor = 'rgba(83, 216, 232, 0.9)';
         ctx.shadowBlur = 14;
         ctx.beginPath();
         bolt.points.forEach((pt, idx) => {
@@ -146,7 +146,7 @@ export default function HeroFX() {
         ctx.stroke();
 
         ctx.shadowBlur = 0;
-        ctx.strokeStyle = 'rgba(229, 56, 47, 0.55)';
+        ctx.strokeStyle = 'rgba(79, 140, 255, 0.55)';
         ctx.lineWidth = 3.4;
         ctx.globalAlpha = bolt.life * 0.35;
         ctx.stroke();
@@ -168,7 +168,7 @@ export default function HeroFX() {
         if (e.x > width + 10) e.x = -10;
 
         ctx.globalAlpha = e.alpha * (0.55 + boost * 0.45);
-        ctx.fillStyle = e.warm ? 'rgba(243, 177, 60, 0.95)' : 'rgba(229, 56, 47, 0.85)';
+        ctx.fillStyle = e.warm ? 'rgba(83, 216, 232, 0.95)' : 'rgba(79, 140, 255, 0.85)';
         ctx.beginPath();
         ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
         ctx.fill();
@@ -204,8 +204,8 @@ export default function HeroFX() {
 
       // soft core glow
       const glow = ctx.createRadialGradient(cx, cy, radius * 0.1, cx, cy, radius * 1.7);
-      glow.addColorStop(0, `rgba(229, 56, 47, ${0.16 + scrollProgress * 0.14})`);
-      glow.addColorStop(0.45, 'rgba(243, 177, 60, 0.05)');
+      glow.addColorStop(0, `rgba(79, 140, 255, ${0.16 + scrollProgress * 0.14})`);
+      glow.addColorStop(0.45, 'rgba(83, 216, 232, 0.05)');
       glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
@@ -215,8 +215,8 @@ export default function HeroFX() {
       const spin = elapsed * 0.22 + scrollProgress * 2.6;
 
       drawRing(cx, cy, radius, spin, 34, 0.42, 1.4, 'rgba(154, 165, 184, 0.5)', 0.9);
-      drawRing(cx, cy, radius * 0.88, -spin * 1.5, 18, 0.55, 2.6, 'rgba(229, 56, 47, 0.85)', 0.75);
-      drawRing(cx, cy, radius * 0.66, spin * 2.2, 8, 0.35, 1.2, 'rgba(243, 177, 60, 0.9)', 0.6);
+      drawRing(cx, cy, radius * 0.88, -spin * 1.5, 18, 0.55, 2.6, 'rgba(79, 140, 255, 0.85)', 0.75);
+      drawRing(cx, cy, radius * 0.66, spin * 2.2, 8, 0.35, 1.2, 'rgba(83, 216, 232, 0.9)', 0.6);
       drawTicks(cx, cy, radius, spin, 60);
 
       nextBolt -= dt;
@@ -236,15 +236,15 @@ export default function HeroFX() {
       const radius = Math.min(width, height) * 0.34;
 
       const glow = ctx.createRadialGradient(cx, cy, radius * 0.1, cx, cy, radius * 1.7);
-      glow.addColorStop(0, 'rgba(229, 56, 47, 0.16)');
+      glow.addColorStop(0, 'rgba(79, 140, 255, 0.16)');
       glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
 
       drawEmbers(0, 0.2);
       drawRing(cx, cy, radius, 0.4, 34, 0.42, 1.4, 'rgba(154, 165, 184, 0.5)', 0.9);
-      drawRing(cx, cy, radius * 0.88, -0.2, 18, 0.55, 2.6, 'rgba(229, 56, 47, 0.85)', 0.75);
-      drawRing(cx, cy, radius * 0.66, 0.9, 8, 0.35, 1.2, 'rgba(243, 177, 60, 0.9)', 0.6);
+      drawRing(cx, cy, radius * 0.88, -0.2, 18, 0.55, 2.6, 'rgba(79, 140, 255, 0.85)', 0.75);
+      drawRing(cx, cy, radius * 0.66, 0.9, 8, 0.35, 1.2, 'rgba(83, 216, 232, 0.9)', 0.6);
       drawTicks(cx, cy, radius, 0.2, 60);
     };
 

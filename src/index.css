@@ -3,27 +3,27 @@
    Change these values to re-theme the whole site at once.
    ============================================================ */
 :root {
-  --bg: #08080b;
-  --bg-soft: #0c0d11;
-  --surface: #111216;
-  --surface-hover: #17181e;
+  --bg: #070b14;
+  --bg-soft: #0a1120;
+  --surface: #0e1728;
+  --surface-hover: #13213a;
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.18);
 
-  --text: #f0eff3;
-  --muted: #979cab;
-  --muted-strong: #bcbfc9;
+  --text: #f3f7ff;
+  --muted: #9aaac2;
+  --muted-strong: #c1cde0;
 
-  /* Metal Fury: crimson steel + L-Drago gold */
-  --accent: #e5382f;
-  --accent-soft: rgba(229, 56, 47, 0.14);
-  --accent-deep: #c9291f;
-  --accent-2: #f3b13c;
+  /* Midnight Engineering: electric blue + cool cyan */
+  --accent: #4f8cff;
+  --accent-soft: rgba(79, 140, 255, 0.16);
+  --accent-deep: #2864d8;
+  --accent-2: #53d8e8;
   --metal: #9aa5b8;
-  /* white on crimson buttons (5.5:1) */
+  /* white on blue buttons; preserve strong contrast */
   --on-accent: #ffffff;
-  /* dark ink on the gold gradient marks (4.5:1+) */
-  --on-bright: #1a0a06;
+  /* dark ink on bright cyan accents */
+  --on-bright: #06111f;
 
   --radius-sm: 10px;
   --radius: 16px;
@@ -157,13 +157,13 @@ ul {
   cursor: pointer;
   transition: transform 0.18s var(--ease), box-shadow 0.25s var(--ease),
     background 0.2s var(--ease), border-color 0.2s var(--ease);
-  box-shadow: 0 8px 24px -12px rgba(229, 56, 47, 0.45);
+  box-shadow: 0 8px 24px -12px rgba(79, 140, 255, 0.45);
 }
 
 .btn:hover {
   transform: translateY(-2px);
-  background: #d63a2e;
-  box-shadow: 0 14px 32px -12px rgba(229, 56, 47, 0.5);
+  background: #3d7ee8;
+  box-shadow: 0 14px 32px -12px rgba(79, 140, 255, 0.5);
 }
 
 .btn:active {
@@ -236,7 +236,7 @@ ul {
   width: 30px;
   height: 30px;
   border-radius: 9px;
-  background: linear-gradient(140deg, #b3231a, var(--accent-deep));
+  background: linear-gradient(140deg, #183c80, var(--accent-deep));
   background-color: var(--accent-deep);
   color: var(--on-accent);
   font-weight: 800;
@@ -360,8 +360,8 @@ ul {
   writing-mode: vertical-rl;
   background: linear-gradient(
     160deg,
-    rgba(243, 177, 60, 0.16),
-    rgba(229, 56, 47, 0.06) 45%,
+    rgba(83, 216, 232, 0.16),
+    rgba(79, 140, 255, 0.06) 45%,
     transparent 75%
   );
   -webkit-background-clip: text;
@@ -417,17 +417,17 @@ ul {
   height: 7px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 3px rgba(229, 56, 47, 0.18);
+  box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.18);
   animation: pulse-dot 2.4s ease-in-out infinite;
 }
 
 @keyframes pulse-dot {
   0%,
   100% {
-    box-shadow: 0 0 0 3px rgba(229, 56, 47, 0.18);
+    box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.18);
   }
   50% {
-    box-shadow: 0 0 0 7px rgba(229, 56, 47, 0);
+    box-shadow: 0 0 0 7px rgba(79, 140, 255, 0);
   }
 }
 
@@ -524,7 +524,7 @@ ul {
   transform: scaleX(0);
   transform-origin: 0 50%;
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  box-shadow: 0 0 12px rgba(229, 56, 47, 0.6);
+  box-shadow: 0 0 12px rgba(79, 140, 255, 0.6);
   opacity: 0;
   transition: opacity 0.3s var(--ease);
 }
@@ -556,13 +556,13 @@ ul {
 
 .divider__path {
   fill: none;
-  stroke: rgba(243, 177, 60, 0.35);
+  stroke: rgba(83, 216, 232, 0.35);
   stroke-width: 1.4;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 2600;
   stroke-dashoffset: 2600;
-  filter: drop-shadow(0 0 6px rgba(229, 56, 47, 0.35));
+  filter: drop-shadow(0 0 6px rgba(79, 140, 255, 0.35));
 }
 
 .divider[data-visible='true'] .divider__path {
@@ -594,8 +594,8 @@ ul {
   inset: 0;
   transform: translate3d(0, 101%, 0);
   background:
-    radial-gradient(120% 70% at 50% 100%, rgba(229, 56, 47, 0.34), transparent 62%),
-    radial-gradient(90% 60% at 50% 0%, rgba(243, 177, 60, 0.1), transparent 60%),
+    radial-gradient(120% 70% at 50% 100%, rgba(79, 140, 255, 0.34), transparent 62%),
+    radial-gradient(90% 60% at 50% 0%, rgba(83, 216, 232, 0.1), transparent 60%),
     linear-gradient(160deg, #0a0607 0%, #170a0a 45%, #2c0d0a 100%);
   will-change: transform;
 }
@@ -622,7 +622,7 @@ ul {
     var(--accent) 86%,
     transparent
   );
-  box-shadow: 0 0 22px rgba(229, 56, 47, 0.7);
+  box-shadow: 0 0 22px rgba(79, 140, 255, 0.7);
 }
 
 .pt__mark {
@@ -647,13 +647,13 @@ ul {
 
 .pt__ring circle {
   fill: none;
-  stroke: rgba(243, 177, 60, 0.45);
+  stroke: rgba(83, 216, 232, 0.45);
   stroke-width: 1.5;
   stroke-dasharray: 6 11;
 }
 
 .pt__ring .pt__ring-ticks {
-  stroke: rgba(229, 56, 47, 0.55);
+  stroke: rgba(79, 140, 255, 0.55);
   stroke-dasharray: 2 15;
 }
 
@@ -666,8 +666,8 @@ ul {
   font-size: 2rem;
   font-weight: 800;
   letter-spacing: 0.12em;
-  color: rgba(243, 177, 60, 0.92);
-  text-shadow: 0 0 24px rgba(229, 56, 47, 0.55);
+  color: rgba(83, 216, 232, 0.92);
+  text-shadow: 0 0 24px rgba(79, 140, 255, 0.55);
 }
 
 @keyframes pt-spin {
@@ -777,10 +777,10 @@ ul {
 
 .edu:hover {
   transform: translateY(-2px);
-  border-color: rgba(243, 177, 60, 0.4);
+  border-color: rgba(83, 216, 232, 0.4);
   background: linear-gradient(
     160deg,
-    rgba(243, 177, 60, 0.07),
+    rgba(83, 216, 232, 0.07),
     rgba(255, 255, 255, 0.01)
   );
 }
@@ -806,9 +806,9 @@ ul {
 }
 
 .edu__logo--mono {
-  background: linear-gradient(160deg, rgba(243, 177, 60, 0.18), rgba(229, 56, 47, 0.1));
+  background: linear-gradient(160deg, rgba(83, 216, 232, 0.18), rgba(79, 140, 255, 0.1));
   box-shadow:
-    0 0 0 1px rgba(243, 177, 60, 0.32),
+    0 0 0 1px rgba(83, 216, 232, 0.32),
     0 8px 20px rgba(0, 0, 0, 0.4);
 }
 
@@ -975,10 +975,10 @@ ul {
   place-items: center;
   background: radial-gradient(
       circle at 25% 20%,
-      rgba(229, 56, 47, 0.18),
+      rgba(79, 140, 255, 0.18),
       transparent 60%
     ),
-    radial-gradient(circle at 80% 80%, rgba(243, 177, 60, 0.14), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(83, 216, 232, 0.14), transparent 55%),
     var(--bg-soft);
 }
 
@@ -1450,4 +1450,119 @@ ul {
     transform: none;
     filter: none;
   }
+}
+
+
+/* ============================================================
+   Dark / electric-blue portfolio refresh
+   ============================================================ */
+:root {
+  color-scheme: dark;
+  --bg: #070b14;
+  --bg-soft: #0a1120;
+  --surface: #0e1728;
+  --surface-hover: #13213a;
+  --line: rgba(150, 180, 230, 0.12);
+  --line-strong: rgba(150, 180, 230, 0.24);
+  --text: #f3f7ff;
+  --muted: #9aaac2;
+  --muted-strong: #c1cde0;
+}
+
+body {
+  background-image: radial-gradient(ellipse at 50% -18%, rgba(45, 100, 190, 0.13), transparent 48%);
+  background-attachment: fixed;
+}
+
+.nav[data-scrolled='true'],
+.nav[data-open='true'] {
+  background: rgba(7, 11, 20, 0.88);
+  border-bottom-color: rgba(112, 157, 230, 0.16);
+}
+
+.nav__mark {
+  background: linear-gradient(145deg, #69b8ff, #2864d8 68%, #173d87);
+  color: #06111f;
+  box-shadow: 0 0 24px rgba(79, 140, 255, 0.24);
+}
+
+.hero {
+  isolation: isolate;
+  background: radial-gradient(ellipse at 78% 42%, rgba(40, 100, 216, 0.12), transparent 38%),
+    linear-gradient(180deg, rgba(9, 17, 32, 0.2), transparent 80%);
+}
+
+.hero__title-accent {
+  color: #78b8ff;
+  text-shadow: 0 0 42px rgba(79, 140, 255, 0.18);
+}
+
+.pill {
+  border-color: rgba(105, 166, 255, 0.25);
+  background: rgba(17, 39, 72, 0.55);
+}
+
+.btn {
+  box-shadow: 0 10px 30px -14px rgba(79, 140, 255, 0.65);
+}
+
+.btn:hover {
+  box-shadow: 0 16px 38px -14px rgba(79, 140, 255, 0.72);
+}
+
+.section {
+  position: relative;
+}
+
+.section:nth-of-type(even) {
+  background: linear-gradient(180deg, rgba(13, 24, 43, 0.28), rgba(7, 11, 20, 0));
+}
+
+.card, .skill, .form, .edu, .award {
+  border-color: rgba(139, 174, 230, 0.15);
+}
+
+.card {
+  background: linear-gradient(155deg, rgba(17, 30, 52, 0.96), rgba(10, 17, 30, 0.98));
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.18);
+  transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(105, 166, 255, 0.42);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(79, 140, 255, 0.08);
+}
+
+.card__media {
+  background: linear-gradient(135deg, #10213c, #0b1425);
+}
+
+.tags li {
+  border: 1px solid rgba(105, 166, 255, 0.18);
+  background: rgba(56, 112, 194, 0.12);
+  color: #b9d5ff;
+}
+
+.skill, .form {
+  background: linear-gradient(150deg, rgba(16, 29, 50, 0.88), rgba(10, 17, 30, 0.92));
+}
+
+.field input, .field textarea {
+  background: rgba(5, 10, 19, 0.72);
+  border-color: rgba(139, 174, 230, 0.2);
+}
+
+.field input:focus, .field textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.footer {
+  background: #060a12;
+  border-top-color: rgba(139, 174, 230, 0.14);
+}
+
+@media (hover: none) {
+  .card:hover { transform: none; }
 }

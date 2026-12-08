@@ -32,14 +32,14 @@ Replace `public/resume.pdf` with a newer export (keep the same filename). Every
 
 ## Change the colours
 
-The site uses a **Metal Fury** palette — crimson steel and L-Drago gold. Open
+The site now uses a **midnight engineering** palette — deep navy, electric blue and cool cyan. Open
 `src/index.css` and edit the tokens at the very top:
 
 ```css
---bg: #08080b;        /* page background */
---text: #f0eff3;      /* main text */
---accent: #e5382f;    /* crimson — buttons, links, highlights */
---accent-2: #f3b13c;  /* gold — secondary highlights */
+--bg: #070b14;        /* page background */
+--text: #f3f7ff;      /* main text */
+--accent: #4f8cff;    /* electric blue — buttons, links, highlights */
+--accent-2: #53d8e8;  /* cool cyan — secondary highlights */
 --metal: #9aa5b8;     /* steel — ring and divider tones */
 ```
 
@@ -52,7 +52,7 @@ Three small files drive it:
   ember speed respond to scroll position. It pauses when the hero leaves the
   viewport, caps the pixel ratio at 2, and draws a single static frame when the
   visitor prefers reduced motion.
-- `src/components/ScrollProgress.jsx` — the crimson-to-gold bar pinned to the
+- `src/components/ScrollProgress.jsx` — the blue-to-cyan bar pinned to the
   top that fills as you scroll.
 - `src/components/Divider.jsx` — the lightning bolt that draws itself between
   sections as it comes into view.
@@ -63,7 +63,7 @@ To tone the effect down, lower `EMBER_COUNT` in `HeroFX.jsx`, or remove
 ## Page transitions
 
 `src/components/PageTransition.jsx` turns every in-page link (nav, buttons,
-footer) into a curtain wipe: a dark crimson panel sweeps up over the screen,
+footer) into a curtain wipe: a dark navy panel sweeps up over the screen,
 the page jumps to the section while it is covered, then the panel sweeps away.
 It takes about 0.84 s end to end.
 
