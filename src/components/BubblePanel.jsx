@@ -4,14 +4,12 @@ import Achievements from './Achievements';
 import Work from './Work';
 import Skills from './Skills';
 import Contact from './Contact';
-import Workshops from './Workshops';
 
 const panels = {
   about: { title: 'About', Component: About },
   achievements: { title: 'Achievements', Component: Achievements },
   work: { title: 'Projects', Component: Work },
   skills: { title: 'Skills', Component: Skills },
-  workshops: { title: 'Workshops & Training', Component: Workshops },
   contact: { title: 'Contact', Component: Contact },
 };
 

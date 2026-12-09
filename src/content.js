@@ -37,7 +37,6 @@ export const site = {
     { label: 'Achievements', href: '#achievements' },
     { label: 'Projects', href: '#work' },
     { label: 'Skills', href: '#skills' },
-    { label: 'Workshops', href: '#workshops' },
     { label: 'Contact', href: '#contact' },
   ],
 };
@@ -277,50 +276,6 @@ export const skills = {
     'Bicycle Design Challenge 2025–26 — Volunteer Appreciation Certificate, SAEINDIA Southern Section',
     'PALS Tinkathon 2025–26 — Participation Certificate',
   ],
-};
-
-export const workshops = {
-  eyebrow: 'Workshops & training',
-  heading: 'SAEINDIA SAEISS Drone Development Challenge 2025–26',
-  intro:
-    'Participated in the SAEINDIA SAEISS Drone Development Challenge 2025–26, gaining hands-on experience in drone design, assembly, integration, and flight testing. The workshop provided practical exposure to the fundamental aspects of UAV development, including:',
-  points: [
-    {
-      title: 'Aerodynamics',
-      text: 'Explored aerodynamic principles and their influence on drone stability and flight performance.',
-    },
-    {
-      title: 'Servo Motor Integration',
-      text: 'Worked on servo motor assembly and integration for control mechanisms.',
-    },
-    {
-      title: 'Wing Design and Fabrication',
-      text: 'Designed, assembled, and mounted the wing structures.',
-    },
-    {
-      title: 'Payload Box Development',
-      text: 'Built a payload box to understand practical drone applications in logistics and delivery.',
-    },
-    {
-      title: 'Motor Mount Assembly',
-      text: 'Assembled motor mounts to ensure proper positioning and stability.',
-    },
-    {
-      title: 'Propeller Balancing',
-      text: 'Balanced and installed the propeller system.',
-    },
-    {
-      title: 'RC and Power Integration',
-      text: 'Integrated the radio control (RC) system and battery for flight control and power management.',
-    },
-    {
-      title: 'Flight Testing',
-      text: "Successfully conducted a test flight, validating the assembled drone's ability to achieve flight.",
-    },
-  ],
-  takeaway:
-    'This experience strengthened my understanding of UAV design and fabrication while providing valuable practical knowledge of aerodynamics, mechanical integration, flight systems, and real-world drone applications.',
-  images: [],
 };
 
 export const contact = {
