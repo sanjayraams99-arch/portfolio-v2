@@ -41,12 +41,21 @@ export default function Hero({ onPage = () => {} }) {
             </p>
           </div>
 
-          <div className="planet-art" aria-hidden="true">
-            <span className="planet-word">{hero.wordmark}</span>
-            <span className="planet-ring planet-ring--outer" />
-            <span className="planet-ring planet-ring--inner" />
+          <div className="planet-art">
+            <span className="planet-word" aria-hidden="true">{hero.wordmark}</span>
+            <span className="planet-ring planet-ring--outer" aria-hidden="true" />
+            <span className="planet-ring planet-ring--inner" aria-hidden="true" />
 
-            <svg className="planet-core" viewBox="0 0 400 400" role="presentation">
+            <button
+              className="planet-core-button"
+              type="button"
+              aria-label="Go to the Explore page"
+              onClick={() => onPage('explore')}
+            >
+              <span className="planet-core-cue" aria-hidden="true">
+                Tap to explore ↗
+              </span>
+              <svg className="planet-core" viewBox="0 0 400 400" aria-hidden="true">
               <defs>
                 <linearGradient id="planet-blade" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stopColor="#ffffff" stopOpacity="0.96" />
@@ -83,11 +92,12 @@ export default function Hero({ onPage = () => {} }) {
                 strokeWidth="1"
                 strokeDasharray="4 9"
               />
-            </svg>
+              </svg>
+            </button>
 
-            <span className="planet-chip planet-chip--1">CAD</span>
-            <span className="planet-chip planet-chip--2">FEA</span>
-            <span className="planet-chip planet-chip--3">CAM</span>
+            <span className="planet-chip planet-chip--1" aria-hidden="true">CAD</span>
+            <span className="planet-chip planet-chip--2" aria-hidden="true">FEA</span>
+            <span className="planet-chip planet-chip--3" aria-hidden="true">CAM</span>
           </div>
 
           <aside className="planet-panel">
