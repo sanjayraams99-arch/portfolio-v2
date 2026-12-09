@@ -157,8 +157,8 @@ export const work = {
       year: '2026',
       images: [
         {
-          src: '/aeroaid-drone-diagram.png',
-          alt: 'Annotated diagram of the AeroAid medical delivery drone with numbered components',
+          src: '/aeroaid-drone-render.png',
+          alt: 'Rendered design of the AeroAid medical delivery drone with its wing and propeller layout',
         },
       ],
     },
