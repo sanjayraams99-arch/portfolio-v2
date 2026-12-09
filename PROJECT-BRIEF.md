@@ -54,12 +54,12 @@ Node 22+ is expected (Netlify pins 22 in `netlify.toml`).
 | `src/components/Work.jsx` | Flip cards: hover/tap reveals details and a photo switcher |
 | `src/components/HeroFX.jsx`, `PageTransition.jsx`, `ScrollProgress.jsx`, `Divider.jsx` | Legacy files, no longer mounted |
 
-**Navigation model:** two pages — Home (hero) and Explore (bubbles). A wheel /
-touch handler in `App.jsx` switches pages on scroll: down = Explore, up = Home,
-with a 1 s lock to prevent double firing. `goPage()` animates the change; only
-one `.page-one` wrapper is active. Bubbles open detail panels via
-`navigate(id)`; page switching is disabled while a panel is open. Escape and
-backdrop click close a panel; body scroll is locked while it is open.
+**Navigation model:** two full-screen pages (Home, Explore) stacked in one
+continuous scrolling document over a shared background. `html` uses
+`scroll-snap-type: y proximity`; each `.page-one` snaps at its start. `goPage()`
+in `App.jsx` just smooth-scrolls to the other page. No page state, wheel
+handler or display toggling. Bubbles open detail panels via `navigate(id)`;
+Escape and backdrop click close them, and body scroll is locked while open.
 | `src/useReveal.js` | IntersectionObserver hook for scroll reveals |
 | `index.html` | Meta tags, JSON-LD Person schema, Google verification |
 | `netlify.toml` | Build config and cache/security headers |

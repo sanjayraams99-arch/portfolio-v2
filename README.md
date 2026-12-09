@@ -53,15 +53,15 @@ headline or wordmark, edit `hero.display` and `hero.wordmark` in
 
 ## Two pages: Home and Explore
 
-`src/App.jsx` keeps a `page` state (`home` or `explore`). Only one page is
-displayed at a time, with a short fade/slide animation between them. The Home
-page is the hero; the Explore page holds the floating bubbles.
+**Home and Explore are two full screens in one continuous scroll.** Both
+`.page-one` wrappers are in the document one after the other over a single
+shared purple background (`#main`). `scroll-snap-type: y proximity` on `html`
+gives each screen a page-like resting point without any abrupt swap — just
+scroll down from the hero to reach the bubbles, and scroll up to go back.
 
-**Scrolling switches pages:** scroll down on Home to reach Explore, and scroll
-up on Explore to return Home. Swiping up/down works on touch devices. The
-"Scroll to explore" label and "See all projects" button also take you to
-Explore (the latter opens Projects), and "Back to home" is on the Explore page.
-While a detail panel is open, scrolling the panel does not switch pages.
+Bubbles open detail panels via `src/components/BubblePanel.jsx`; the backdrop
+and Escape key close them. The "Scroll to explore" label, "See all projects"
+(and "Back to home") buttons simply smooth-scroll to the other screen.
 
 `src/components/Bubbles.jsx` renders five small floating bubbles. Tap one and
 `src/components/BubblePanel.jsx` opens that section in an animated overlay —

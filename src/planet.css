@@ -149,41 +149,40 @@ body {
 /* ============================================================
    Hero — bold purple "planet" landing layout
    ============================================================ */
-/* The hero and the Explore bubbles live inside this one background. */
-.page-one {
-  display: none;
+/* Both pages flow in one document over a single continuous background. */
+#main {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  min-height: 100svh;
   background: radial-gradient(
-    ellipse 72% 62% at 50% 42%,
+    ellipse 72% 52% at 50% 32%,
     #9333ea 0%,
     #6b21a8 38%,
     #3b0d6b 72%,
     #1b0642 100%
   );
+  background-attachment: fixed;
 }
 
-.page-one.is-active {
-  display: block;
-  animation: page-enter 0.5s var(--ease) both;
+.page-one {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  min-height: 100svh;
+  scroll-snap-align: start;
 }
 
-.page-one--explore.is-active {
+.page-one--explore {
   display: flex;
   align-items: center;
 }
 
-@keyframes page-enter {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.99);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+/* Scroll snapping gives each screen a page-like stop without abrupt swaps. */
+html {
+  scroll-snap-type: y proximity;
+}
+
+.footer {
+  scroll-snap-align: none;
 }
 
 .hero--planet {

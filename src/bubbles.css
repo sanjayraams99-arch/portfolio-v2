@@ -659,9 +659,6 @@
     transition-duration: 0.01ms;
   }
 
-  .page-one.is-active {
-    animation: none;
-  }
 }
 
 /* ---------- Social logo icons ---------- */
