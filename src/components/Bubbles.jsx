@@ -40,8 +40,8 @@ export default function Bubbles({ onOpen = () => {}, active = null }) {
                 <span className="bubble__icon" aria-hidden="true">
                   {b.icon}
                 </span>
-                <span className="bubble__label">{label}</span>
               </span>
+              <span className="bubble__label">{label}</span>
               <span className="bubble__tap" aria-hidden="true">
                 Tap to open ↗
               </span>
