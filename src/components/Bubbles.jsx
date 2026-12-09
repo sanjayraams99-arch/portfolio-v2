@@ -1,11 +1,11 @@
 import { site } from '../content';
 
 const bubbles = [
-  { id: 'about', label: 'About', icon: '✦', size: 116, x: '12%', y: '28%', delay: '0s' },
-  { id: 'achievements', label: 'Awards', icon: '★', size: 108, x: '31%', y: '64%', delay: '-2.2s' },
-  { id: 'work', label: 'Work', icon: '◈', size: 136, x: '50%', y: '24%', delay: '-4.1s' },
-  { id: 'skills', label: 'Skills', icon: '⌘', size: 112, x: '70%', y: '62%', delay: '-1.3s' },
-  { id: 'contact', label: 'Contact', icon: '✉', size: 116, x: '88%', y: '28%', delay: '-3.4s' },
+  { id: 'about', label: 'About', icon: '✦', size: 78, x: '12%', y: '26%', delay: '0s' },
+  { id: 'achievements', label: 'Awards', icon: '★', size: 64, x: '31%', y: '62%', delay: '-2.2s' },
+  { id: 'work', label: 'Work', icon: '◈', size: 88, x: '50%', y: '22%', delay: '-4.1s' },
+  { id: 'skills', label: 'Skills', icon: '⌘', size: 68, x: '70%', y: '60%', delay: '-1.3s' },
+  { id: 'contact', label: 'Contact', icon: '✉', size: 72, x: '88%', y: '28%', delay: '-3.4s' },
 ];
 
 export default function Bubbles({ onOpen = () => {}, active = null }) {
