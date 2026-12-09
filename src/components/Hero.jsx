@@ -1,6 +1,7 @@
 import { hero, site } from '../content';
 import { useReveal } from '../useReveal';
 import { gmailLink } from '../mail';
+import { downloadFile } from '../download';
 
 const focusItems = [
   { label: 'Design', tone: 'planet-dot--cyan' },
@@ -143,6 +144,24 @@ export default function Hero({ onPage = () => {} }) {
             <span aria-hidden="true" />
             Scroll to explore
             <span aria-hidden="true" />
+          </button>
+
+          <button
+            className="planet-resume"
+            type="button"
+            onClick={() => downloadFile(site.resume, 'Sanjay_Raam_C_Resume.pdf')}
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <path
+                d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            Download résumé
           </button>
         </div>
       </div>

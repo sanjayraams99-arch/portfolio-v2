@@ -1,5 +1,6 @@
 import { footer, site } from '../content';
 import { gmailLink } from '../mail';
+import { downloadFile } from '../download';
 
 const socials = [
   { key: 'github', label: 'GitHub', icon: 'github-icon', viewBox: '0 0 19 19' },
@@ -46,9 +47,23 @@ export default function Footer() {
             </a>
           </li>
           <li>
-            <a href={site.resume} download>
+            <button
+              className="footer__download"
+              type="button"
+              onClick={() => downloadFile(site.resume, 'Sanjay_Raam_C_Resume.pdf')}
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path
+                  d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
               Résumé
-            </a>
+            </button>
           </li>
         </ul>
       </div>

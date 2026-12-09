@@ -658,6 +658,23 @@
   flex: 0 0 auto;
 }
 
+.footer__download {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted-strong);
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.18s var(--ease);
+}
+
+.footer__download:hover {
+  color: var(--accent);
+}
+
 /* ---------- Contact form delivery ---------- */
 .form__honey {
   position: absolute;
