@@ -17,7 +17,7 @@ internship and placement credibility: recruiters should see CAD/FEA/CFD work,
 national SAEINDIA awards, and real fabricated hardware.
 
 Live: <https://sanjayraam.netlify.app>
-Repo: <https://github.com/sanjayraams99-arch/portfolio> (public)
+Repo: <https://github.com/sanjayraams99-arch/portfolio-v2> (public)
 
 ---
 
@@ -147,7 +147,7 @@ produce code for you to paste.
 
 A prompt that gets good results:
 
-> Read the repository at https://github.com/sanjayraams99-arch/portfolio before
+> Read the repository at https://github.com/sanjayraams99-arch/portfolio-v2 before
 > answering. It is a React 19 + Vite single-page portfolio. All text lives in
 > `src/content.js` and all styles in `src/index.css` — do not introduce new
 > conventions without saying why. The design tokens, the "no opacity fades"

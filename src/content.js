@@ -26,7 +26,7 @@ export const site = {
   // --- Links (leave a value as '' to hide that link) --------------
   links: {
     linkedin: 'https://linkedin.com/in/sanjay-raam-c-2715603aa',
-    github: 'https://github.com/sanjayraams99-arch/portfolio',
+    github: 'https://github.com/sanjayraams99-arch/portfolio-v2',
     twitter: '',
   },
 
