@@ -60,8 +60,8 @@ gives each screen a page-like resting point without any abrupt swap — just
 scroll down from the hero to reach the bubbles, and scroll up to go back.
 
 Bubbles open detail panels via `src/components/BubblePanel.jsx`; the backdrop
-and Escape key close them. The "Scroll to explore" label, "See all projects"
-(and "Back to home") buttons simply smooth-scroll to the other screen.
+and Escape key close them. The "Scroll to explore" label in the hero simply
+smooth-scrolls to the other screen; navigation is otherwise by scrolling.
 
 `src/components/Bubbles.jsx` renders five small floating bubbles. Tap one and
 `src/components/BubblePanel.jsx` opens that section in an animated overlay —

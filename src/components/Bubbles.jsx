@@ -8,13 +8,9 @@ const bubbles = [
   { id: 'contact', label: 'Contact', icon: '✉', size: 72, x: '88%', y: '28%', delay: '-3.4s' },
 ];
 
-export default function Bubbles({ onOpen = () => {}, onPage = () => {}, active = null }) {
+export default function Bubbles({ onOpen = () => {}, active = null }) {
   return (
     <section className="bubbles" id="bubbles" aria-label="Explore sections">
-      <button className="bubbles__back" type="button" onClick={() => onPage('home')}>
-        <span aria-hidden="true">←</span> Back to home
-      </button>
-
       <div className="bubbles__intro">
         <p className="eyebrow">Explore</p>
         <p className="bubbles__hint">Tap a bubble to explore. Scroll up to go back.</p>

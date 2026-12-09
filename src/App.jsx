@@ -51,7 +51,7 @@ export default function App() {
         </div>
 
         <div className="page-one page-one--explore" data-page="explore">
-          <Bubbles onOpen={navigate} onPage={goPage} active={open} />
+          <Bubbles onOpen={navigate} active={open} />
         </div>
       </main>
 

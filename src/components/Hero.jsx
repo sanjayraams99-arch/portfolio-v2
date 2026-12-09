@@ -16,21 +16,6 @@ function Icon({ name, viewBox = '0 0 24 24' }) {
   );
 }
 
-function Arrow() {
-  return (
-    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-      <path
-        d="M2 8h11M9 4l4 4-4 4"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 export default function Hero({ onPage = () => {} }) {
   const ref = useReveal();
 
@@ -149,18 +134,6 @@ export default function Hero({ onPage = () => {} }) {
             Scroll to explore
             <span aria-hidden="true" />
           </button>
-
-          <a
-            className="planet-cta"
-            href="#explore"
-            onClick={(e) => {
-              e.preventDefault();
-              onPage('explore', 'work');
-            }}
-          >
-            See all projects
-            <Arrow />
-          </a>
         </div>
       </div>
     </section>

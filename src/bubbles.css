@@ -59,29 +59,6 @@
   padding: 112px 0 76px;
 }
 
-.bubbles__back {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 20px 24px;
-  padding: 9px 17px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  font: inherit;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
-}
-
-.bubbles__back:hover {
-  transform: translateX(-3px);
-  background: #ffffff;
-  color: #4c1d95;
-}
-
 .bubbles__intro {
   margin-bottom: 18px;
   text-align: center;
