@@ -540,6 +540,26 @@
   line-height: 1.5;
 }
 
+.card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  padding: 7px 13px;
+  border: 1px solid rgba(236, 72, 153, 0.6);
+  border-radius: 999px;
+  color: #f9a8d4;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.card__link:hover {
+  background: #ec4899;
+  color: #ffffff;
+}
+
 .card__gallery {
   margin-top: auto;
 }

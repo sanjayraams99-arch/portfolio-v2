@@ -93,6 +93,28 @@ function ProjectCard({ item, index }) {
             ))}
           </ul>
 
+          {item.link ? (
+            <a
+              className="card__link"
+              href={item.link}
+              target="_blank"
+              rel="noreferrer"
+              onClick={(event) => event.stopPropagation()}
+            >
+              View LinkedIn post
+              <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                <path
+                  d="M3 13 13 3m0 0H5m8 0v8"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
+          ) : null}
+
           <div className="card__gallery">
             {images.length > 0 ? (
               <>

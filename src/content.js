@@ -163,6 +163,41 @@ export const work = {
       ],
     },
     {
+      title: 'Autonomous Delivery UAV',
+      category: 'Disaster relief · Last-mile delivery',
+      description:
+        'Designed the 3D CAD architecture and ran structural evaluation for an autonomous delivery quadcopter in Autodesk Inventor and Siemens NX. The work covered a centralised avionics layout, a lightweight carbon-fibre frame, high-clearance landing gear and a protective canopy, with FEA guiding weight reduction and stiffness before fabrication.',
+      tags: ['CAD', 'FEA', 'Inventor', 'NX', 'UAV'],
+      year: '2026',
+      link: 'https://lnkd.in/p/dDHriFze',
+      images: [
+        {
+          src: '/uav-delivery-01.jpg',
+          alt: 'Autonomous delivery quadcopter CAD model with high-clearance landing gear',
+        },
+        {
+          src: '/uav-delivery-02.jpg',
+          alt: 'Central avionics packaging layout with flight controller and power distribution',
+        },
+        {
+          src: '/uav-delivery-03.jpg',
+          alt: 'Lightweight carbon-fibre central structural plate',
+        },
+        {
+          src: '/uav-delivery-04.jpg',
+          alt: 'Protective aerodynamic canopy for the onboard electronics',
+        },
+        {
+          src: '/uav-delivery-05.jpg',
+          alt: 'FEA displacement contour of the carbon-fibre plate under load',
+        },
+        {
+          src: '/uav-delivery-06.jpg',
+          alt: 'FEA stress contour of the protective canopy',
+        },
+      ],
+    },
+    {
       title: 'Fixed-Wing Aircraft — DDC',
       category: 'Design & CFD analysis',
       description:
