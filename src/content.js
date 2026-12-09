@@ -198,15 +198,6 @@ export const work = {
       ],
     },
     {
-      title: 'SAEINDIA SAEISS Drone Development Challenge',
-      category: 'Workshop · UAV development',
-      description:
-        'Participated in the SAEINDIA SAEISS Drone Development Challenge 2025–26 — hands-on drone design, assembly, integration and flight testing. Covered aerodynamics, servo motor integration, wing design and fabrication, payload box development, motor mount assembly, propeller balancing, RC and power integration, and a successful test flight.',
-      tags: ['Workshop', 'UAV', 'Assembly', 'Flight test'],
-      year: '2025–26',
-      images: [],
-    },
-    {
       title: 'Fixed-Wing Aircraft — DDC',
       category: 'Design & CFD analysis',
       description:
