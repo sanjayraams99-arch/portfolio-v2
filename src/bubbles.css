@@ -72,7 +72,7 @@
 
 .bubbles__stage {
   position: relative;
-  height: 330px;
+  height: 390px;
   max-width: 1120px;
   margin-inline: auto;
 }
@@ -160,15 +160,15 @@
 }
 
 .bubble__icon {
-  font-size: 1.35rem;
+  font-size: 1.85rem;
   line-height: 1;
 }
 
 .bubble__label {
-  margin-top: 3px;
-  font-size: 0.63rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  margin-top: 6px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
@@ -216,7 +216,7 @@
   border-radius: 999px;
   background: #ffffff;
   color: #4c1d95;
-  font-size: 0.62rem;
+  font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
