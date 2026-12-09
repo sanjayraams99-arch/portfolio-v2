@@ -617,28 +617,6 @@ html {
   background: rgba(255, 255, 255, 0.5);
 }
 
-.planet-resume {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  font: inherit;
-  font-size: 0.78rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
-}
-
-.planet-resume:hover {
-  transform: translateY(-2px);
-  background: #ffffff;
-  color: #4c1d95;
-}
-
 /* ---------- Responsive ---------- */
 @media (max-width: 1120px) {
   .planet-stage {

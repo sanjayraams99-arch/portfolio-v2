@@ -83,10 +83,9 @@ Formspree instead, just replace the endpoint URL.
 ## Résumé download
 
 The résumé lives at `public/resume.pdf` (`site.resume` in `content.js`). The
-hero's "Download résumé" button and the footer "Résumé" link both call
-`downloadFile()` in `src/download.js`, which fetches the PDF and triggers a real
-download instead of opening it in a browser tab. Replace the PDF in `public/`
-(keep the filename) to update it.
+footer "Résumé" button calls `downloadFile()` in `src/download.js`, which
+fetches the PDF and triggers a real download instead of opening it in a browser
+tab. Replace the PDF in `public/` (keep the filename) to update it.
 
 ## Project cards
 
