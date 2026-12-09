@@ -18,13 +18,6 @@
   letter-spacing: 0.03em;
 }
 
-.planet-scroll {
-  border: 0;
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
-}
-
 .nav__mobile button {
   display: block;
   width: 100%;

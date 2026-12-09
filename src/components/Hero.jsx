@@ -139,11 +139,6 @@ export default function Hero({ onPage = () => {} }) {
             </a>
           </div>
 
-          <button className="planet-scroll" type="button" onClick={() => onPage('explore')}>
-            <span aria-hidden="true" />
-            Scroll to explore
-            <span aria-hidden="true" />
-          </button>
         </div>
       </div>
     </section>

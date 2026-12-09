@@ -60,11 +60,10 @@ gives each screen a page-like resting point without any abrupt swap — just
 scroll down from the hero to reach the bubbles, and scroll up to go back.
 
 Bubbles open detail panels via `src/components/BubblePanel.jsx`; the backdrop
-and Escape key close them. Tapping the hero rotor, the "Scroll to explore"
-label or the "Let's talk" button uses `src/scroll.js` for an eased 900 ms
-scroll, with a soft glowing `.page-wipe` overlay during the move. Ordinary
-scrolling between the pages needs no button. Reduced-motion visitors get an
-instant jump with no overlay.
+and Escape key close them. Tapping the hero rotor or the "Let's talk" button
+uses `src/scroll.js` for an eased 900 ms scroll, with a soft glowing
+`.page-wipe` overlay during the move. Ordinary scrolling between the pages
+needs no button. Reduced-motion visitors get an instant jump with no overlay.
 
 `src/components/Bubbles.jsx` renders five small floating bubbles. Tap one and
 `src/components/BubblePanel.jsx` opens that section in an animated overlay —

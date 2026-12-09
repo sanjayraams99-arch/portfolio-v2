@@ -600,23 +600,6 @@ html {
   color: #4c1d95;
 }
 
-.planet-scroll {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: rgba(255, 255, 255, 0.74);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.planet-scroll span {
-  width: 34px;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.5);
-}
-
 /* ---------- Responsive ---------- */
 @media (max-width: 1120px) {
   .planet-stage {
@@ -673,11 +656,6 @@ html {
     justify-content: center;
   }
 
-  .planet-scroll {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
