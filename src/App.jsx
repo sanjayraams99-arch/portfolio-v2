@@ -21,9 +21,18 @@ export default function App() {
   // Keep the last opened panel so its content can animate out on close.
   const [lastOpen, setLastOpen] = useState(null);
   const [wipe, setWipe] = useState(false);
+  const [homeVisible, setHomeVisible] = useState(true);
   const wipeTimer = useRef(null);
 
   useEffect(() => () => clearTimeout(wipeTimer.current), []);
+
+  // The brand belongs to the first page only — hide it once Explore is in view.
+  useEffect(() => {
+    const update = () => setHomeVisible(window.scrollY < window.innerHeight * 0.5);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
 
   function navigate(id) {
     if (id) setLastOpen(id);
@@ -50,7 +59,7 @@ export default function App() {
 
       <div className="page-wipe" data-active={wipe} aria-hidden="true" />
 
-      <Nav onPage={goPage} />
+      <Nav onPage={goPage} homeVisible={homeVisible} />
 
       <main id="main">
         <PageGlow />

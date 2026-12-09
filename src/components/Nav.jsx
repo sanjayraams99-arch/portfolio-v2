@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { site } from '../content';
 
-export default function Nav({ onPage = () => {} }) {
+export default function Nav({ onPage = () => {}, homeVisible = true }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -19,7 +19,7 @@ export default function Nav({ onPage = () => {} }) {
   return (
     <header className="nav" data-scrolled="false" data-open={open}>
       <div className="nav__inner">
-        <div className="nav__brand">
+        <div className="nav__brand" hidden={!homeVisible}>
           <span className="nav__mark" aria-hidden="true">
             {site.brand.charAt(0)}
           </span>

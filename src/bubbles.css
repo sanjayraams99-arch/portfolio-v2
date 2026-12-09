@@ -11,6 +11,11 @@
   cursor: pointer;
 }
 
+.nav__links,
+.nav__toggle {
+  margin-left: auto;
+}
+
 .nav__scroll-tip {
   margin-right: 12px;
   color: rgba(255, 255, 255, 0.6);
