@@ -37,6 +37,7 @@ export const site = {
     { label: 'Achievements', href: '#achievements' },
     { label: 'Projects', href: '#work' },
     { label: 'Skills', href: '#skills' },
+    { label: 'Workshops', href: '#workshops' },
     { label: 'Contact', href: '#contact' },
   ],
 };
@@ -267,6 +268,12 @@ export const skills = {
     'Bicycle Design Challenge 2025–26 — Volunteer Appreciation Certificate, SAEINDIA Southern Section',
     'PALS Tinkathon 2025–26 — Participation Certificate',
   ],
+};
+
+export const workshops = {
+  eyebrow: 'Workshops & training',
+  heading: 'Learning by building.',
+  items: skills.certificates,
 };
 
 export const contact = {

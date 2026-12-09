@@ -6,6 +6,7 @@ const bubbles = [
   { id: 'work', label: 'Work', icon: '◈', size: 88, x: '50%', y: '22%', delay: '-4.1s' },
   { id: 'skills', label: 'Skills', icon: '⌘', size: 68, x: '70%', y: '60%', delay: '-1.3s' },
   { id: 'contact', label: 'Contact', icon: '✉', size: 72, x: '88%', y: '28%', delay: '-3.4s' },
+  { id: 'workshops', label: 'Workshops', icon: '⚙', size: 72, x: '50%', y: '78%', delay: '-2.8s' },
 ];
 
 export default function Bubbles({ onOpen = () => {}, active = null }) {
