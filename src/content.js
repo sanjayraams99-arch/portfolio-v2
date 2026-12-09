@@ -155,7 +155,12 @@ export const work = {
         'Selected for MSME Project Support 2026 and secured ₹5 lakh in government sponsorship. Contributed to CAD design, system development and project planning for medical delivery applications.',
       tags: ['CAD', 'Systems', 'Project planning'],
       year: '2026',
-      images: [],
+      images: [
+        {
+          src: '/aeroaid-drone-diagram.png',
+          alt: 'Annotated diagram of the AeroAid medical delivery drone with numbered components',
+        },
+      ],
     },
     {
       title: 'Fixed-Wing Aircraft — DDC',
