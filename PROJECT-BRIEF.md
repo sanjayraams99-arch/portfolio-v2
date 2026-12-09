@@ -47,7 +47,7 @@ Node 22+ is expected (Netlify pins 22 in `netlify.toml`).
 | `src/planet.css` | Purple theme overrides plus the entire hero layout. Loaded after `index.css` so it wins |
 | `src/bubbles.css` | Floating bubbles, panel overlay and 3D flip-card styles |
 | `src/App.jsx` | Owns the current page (`home`/`explore`) and the open-panel state |
-| `src/components/Hero.jsx` | Purple landing hero: display headline, SVG rotor, focus dots, socials |
+| `src/components/Hero.jsx` | Purple landing hero: display headline, tappable SVG rotor, socials |
 | `src/components/Bubbles.jsx` | Five small floating bubbles that open sections |
 | `src/components/BubblePanel.jsx` | Animated same-page overlay that renders a section's component |
 | `src/components/Nav.jsx` | Sticky header whose links open panels instead of scrolling |

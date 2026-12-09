@@ -46,7 +46,7 @@ The site now uses a **Planet Purple** palette — deep plum, electric violet and
 ## The purple hero
 
 The landing section is built in `src/components/Hero.jsx` and styled in
-`src/planet.css`. The large background word, focus dots and chips are all
+`src/planet.css`. The large background word, SVG rotor and chips are all
 text/CSS/SVG — no product photos or image assets are needed. To change the
 headline or wordmark, edit `hero.display` and `hero.wordmark` in
 `src/content.js`.

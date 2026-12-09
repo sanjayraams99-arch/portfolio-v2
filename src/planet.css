@@ -294,8 +294,7 @@ html {
   display: grid;
   grid-template-columns:
     minmax(230px, 1fr)
-    minmax(340px, 2.05fr)
-    minmax(170px, 0.85fr);
+    minmax(340px, 2.05fr);
   align-items: center;
   gap: clamp(12px, 2.5vw, 38px);
 }
@@ -500,71 +499,6 @@ html {
   right: 13%;
 }
 
-/* Right panel */
-.planet-panel {
-  z-index: 3;
-  justify-self: end;
-  text-align: center;
-}
-
-.planet-panel__label {
-  margin-bottom: 16px;
-  color: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.planet-dots {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-}
-
-.planet-dot {
-  width: 38px;
-  height: 38px;
-  border: 2px solid rgba(255, 255, 255, 0.75);
-  border-radius: 50%;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-}
-
-.planet-dot--cyan {
-  background: #53d8e8;
-}
-
-.planet-dot--pink {
-  background: #f472b6;
-}
-
-.planet-dot--violet {
-  background: #7c3aed;
-}
-
-.planet-panel__caption {
-  margin-top: 12px;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.7rem;
-}
-
-.planet-pills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 22px;
-}
-
-.planet-pills span {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  border-radius: 50%;
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
 /* Bottom bar */
 .planet-bottom {
   display: flex;
@@ -604,10 +538,6 @@ html {
 @media (max-width: 1120px) {
   .planet-stage {
     grid-template-columns: 1fr 1.7fr;
-  }
-
-  .planet-panel {
-    display: none;
   }
 }
 

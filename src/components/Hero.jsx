@@ -2,12 +2,6 @@ import { hero, site } from '../content';
 import { useReveal } from '../useReveal';
 import { gmailLink } from '../mail';
 
-const focusItems = [
-  { label: 'Design', tone: 'planet-dot--cyan' },
-  { label: 'Analysis', tone: 'planet-dot--pink' },
-  { label: 'Build', tone: 'planet-dot--violet' },
-];
-
 function Icon({ name, viewBox = '0 0 24 24' }) {
   return (
     <svg viewBox={viewBox} width="18" height="18" aria-hidden="true">
@@ -99,21 +93,6 @@ export default function Hero({ onPage = () => {} }) {
             <span className="planet-chip planet-chip--2" aria-hidden="true">FEA</span>
             <span className="planet-chip planet-chip--3" aria-hidden="true">CAM</span>
           </div>
-
-          <aside className="planet-panel">
-            <p className="planet-panel__label">Choose your focus</p>
-            <div className="planet-dots">
-              {focusItems.map((item) => (
-                <span key={item.label} className={`planet-dot ${item.tone}`} title={item.label} />
-              ))}
-            </div>
-            <p className="planet-panel__caption">{focusItems.map((item) => item.label).join(' · ')}</p>
-            <div className="planet-pills">
-              <span>CAD</span>
-              <span>CAM</span>
-              <span>CAE</span>
-            </div>
-          </aside>
         </div>
 
         <div className="planet-bottom">
