@@ -19,19 +19,12 @@ export default function Nav({ onPage = () => {} }) {
   return (
     <header className="nav" data-scrolled="false" data-open={open}>
       <div className="nav__inner">
-        <a
-          className="nav__brand"
-          href="#top"
-          onClick={(e) => {
-            e.preventDefault();
-            go('home');
-          }}
-        >
+        <div className="nav__brand">
           <span className="nav__mark" aria-hidden="true">
             {site.brand.charAt(0)}
           </span>
           <span>{site.brand}</span>
-        </a>
+        </div>
 
         <nav className="nav__links" aria-label="Main">
           <span className="nav__scroll-tip">Scroll to explore</span>
