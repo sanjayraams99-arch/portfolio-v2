@@ -185,6 +185,33 @@ html {
   scroll-snap-align: none;
 }
 
+/* Soft glow that accompanies button-driven page changes. */
+.page-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 240;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(236, 72, 153, 0.34),
+    rgba(124, 58, 237, 0.22) 45%,
+    transparent 78%
+  );
+  transition: opacity 0.45s var(--ease), backdrop-filter 0.45s var(--ease);
+}
+
+.page-wipe[data-active='true'] {
+  opacity: 1;
+  backdrop-filter: blur(7px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-wipe {
+    display: none;
+  }
+}
+
 .hero--planet {
   position: relative;
   min-height: auto;

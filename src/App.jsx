@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import Bubbles from './components/Bubbles';
 import BubblePanel from './components/BubblePanel';
 import Footer from './components/Footer';
+import { smoothScrollTo } from './scroll';
 
 function PageGlow() {
   return (
@@ -19,6 +20,10 @@ export default function App() {
   const [open, setOpen] = useState(null);
   // Keep the last opened panel so its content can animate out on close.
   const [lastOpen, setLastOpen] = useState(null);
+  const [wipe, setWipe] = useState(false);
+  const wipeTimer = useRef(null);
+
+  useEffect(() => () => clearTimeout(wipeTimer.current), []);
 
   function navigate(id) {
     if (id) setLastOpen(id);
@@ -28,9 +33,11 @@ export default function App() {
   // Pages are stacked in one scrolling document. Scrolling naturally carries
   // the viewer from Home to Explore with a shared background.
   function goPage(next, panelId = null) {
-    document
-      .querySelector(`[data-page="${next}"]`)
-      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const target = document.querySelector(`[data-page="${next}"]`);
+    if (target) smoothScrollTo(target);
+    setWipe(true);
+    clearTimeout(wipeTimer.current);
+    wipeTimer.current = setTimeout(() => setWipe(false), 900);
     if (panelId) navigate(panelId);
     else setOpen(null);
   }
@@ -40,6 +47,8 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+
+      <div className="page-wipe" data-active={wipe} aria-hidden="true" />
 
       <Nav onPage={goPage} />
 

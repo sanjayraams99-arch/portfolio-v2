@@ -57,9 +57,10 @@ Node 22+ is expected (Netlify pins 22 in `netlify.toml`).
 **Navigation model:** two full-screen pages (Home, Explore) stacked in one
 continuous scrolling document over a shared background. `html` uses
 `scroll-snap-type: y proximity`; each `.page-one` snaps at its start. `goPage()`
-in `App.jsx` just smooth-scrolls to the other page. No page state, wheel
-handler or display toggling. Bubbles open detail panels via `navigate(id)`;
-Escape and backdrop click close them, and body scroll is locked while open.
+in `App.jsx` calls `smoothScrollTo()` (`src/scroll.js`, eased 900 ms via rAF)
+and briefly shows the `.page-wipe` glow. No page state, wheel handler or display
+toggling. Bubbles open detail panels via `navigate(id)`; Escape and backdrop
+click close them, and body scroll is locked while open.
 | `src/useReveal.js` | IntersectionObserver hook for scroll reveals |
 | `index.html` | Meta tags, JSON-LD Person schema, Google verification |
 | `netlify.toml` | Build config and cache/security headers |
