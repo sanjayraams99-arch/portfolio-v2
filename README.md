@@ -55,9 +55,13 @@ headline or wordmark, edit `hero.display` and `hero.wordmark` in
 
 `src/App.jsx` keeps a `page` state (`home` or `explore`). Only one page is
 displayed at a time, with a short fade/slide animation between them. The Home
-page is the hero; the Explore page holds the floating bubbles. Switch pages
-with the Home / Explore buttons in the nav, the "Back to home" button on
-Explore, or the hero's "See all projects" button (which also opens Projects).
+page is the hero; the Explore page holds the floating bubbles.
+
+**Scrolling switches pages:** scroll down on Home to reach Explore, and scroll
+up on Explore to return Home. Swiping up/down works on touch devices. The
+"Scroll to explore" label and "See all projects" button also take you to
+Explore (the latter opens Projects), and "Back to home" is on the Explore page.
+While a detail panel is open, scrolling the panel does not switch pages.
 
 `src/components/Bubbles.jsx` renders five small floating bubbles. Tap one and
 `src/components/BubblePanel.jsx` opens that section in an animated overlay —

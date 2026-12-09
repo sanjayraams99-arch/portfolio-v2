@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { site } from '../content';
 
-export default function Nav({ page, onPage = () => {} }) {
+export default function Nav({ onPage = () => {} }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -34,22 +34,7 @@ export default function Nav({ page, onPage = () => {} }) {
         </a>
 
         <nav className="nav__links" aria-label="Main">
-          <button
-            type="button"
-            className="nav__link"
-            aria-current={page === 'home' ? 'page' : undefined}
-            onClick={() => go('home')}
-          >
-            Home
-          </button>
-          <button
-            type="button"
-            className="nav__link"
-            aria-current={page === 'explore' ? 'page' : undefined}
-            onClick={() => go('explore')}
-          >
-            Explore
-          </button>
+          <span className="nav__scroll-tip">Scroll to explore</span>
           <button className="btn btn--sm" type="button" onClick={() => go('explore', 'contact')}>
             Let&apos;s talk
             <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">

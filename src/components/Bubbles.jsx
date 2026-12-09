@@ -17,7 +17,7 @@ export default function Bubbles({ onOpen = () => {}, onPage = () => {}, active =
 
       <div className="bubbles__intro">
         <p className="eyebrow">Explore</p>
-        <p className="bubbles__hint">Tap a bubble to explore — it opens right here.</p>
+        <p className="bubbles__hint">Tap a bubble to explore. Scroll up to go back.</p>
       </div>
 
       <div className="bubbles__stage">

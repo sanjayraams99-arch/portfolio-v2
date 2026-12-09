@@ -11,6 +11,20 @@
   cursor: pointer;
 }
 
+.nav__scroll-tip {
+  margin-right: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+
+.planet-scroll {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
 .nav__mobile button {
   display: block;
   width: 100%;

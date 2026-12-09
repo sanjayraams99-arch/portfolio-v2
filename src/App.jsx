@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import Bubbles from './components/Bubbles';
@@ -33,13 +33,58 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  // Scrolling down moves to Explore; scrolling up on Explore returns Home.
+  useEffect(() => {
+    let locked = false;
+    let touchStartY = 0;
+
+    const panelIsOpen = () => Boolean(document.querySelector('.bubble-panel[data-open="true"]'));
+
+    function changePage(direction) {
+      if (locked || panelIsOpen()) return;
+      if (direction > 0 && page === 'home') {
+        locked = true;
+        goPage('explore');
+      } else if (direction < 0 && page === 'explore') {
+        locked = true;
+        goPage('home');
+      } else {
+        return;
+      }
+      setTimeout(() => {
+        locked = false;
+      }, 1000);
+    }
+
+    const onWheel = (event) => {
+      if (Math.abs(event.deltaY) < 16) return;
+      changePage(event.deltaY);
+    };
+    const onTouchStart = (event) => {
+      touchStartY = event.touches[0].clientY;
+    };
+    const onTouchEnd = (event) => {
+      const delta = touchStartY - event.changedTouches[0].clientY;
+      if (Math.abs(delta) > 55) changePage(delta);
+    };
+
+    window.addEventListener('wheel', onWheel, { passive: true });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    return () => {
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchend', onTouchEnd);
+    };
+  }, [page]);
+
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
 
-      <Nav page={page} onPage={goPage} />
+      <Nav onPage={goPage} />
 
       <main id="main">
         <div
